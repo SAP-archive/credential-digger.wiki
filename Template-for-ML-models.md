@@ -5,9 +5,6 @@ The model management has been inspired by [spaCy models](https://github.com/expl
 Example of the structure of the path model
 ```
 path_model-1.0.0
- |- build (generated)
- |- dist (generated)
- |- path_model.egg-info (generated)
  |- README.md
  |- MANIFEST.in
  |- meta.json
