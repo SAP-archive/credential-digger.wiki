@@ -43,7 +43,7 @@ path_model-1.0.0
 2. Update the metafile `meta.json`
    - `name`: name of the model (e.g., `path_model`)
    - `version`: version of the model (e.g., `1.0.0`)
-   - `credentialdigger_version`: versions of credentialdigger supported. The minimum should be at least `0.3.0`
+   - `credentialdigger_version`: versions of credentialdigger supported. The minimum should be at least `1.0.0`
    - `parent_package`: `credentialdigger`
    - `description`: a description of the model
    - `author`, `email`, `url`: information on author and/or maintainer
@@ -56,10 +56,7 @@ path_model-1.0.0
 
 Follow this template as guidelines to create a model for credentialdigger. Refer to the previous section for a HowTo.
 
-Then, ~build an egg~ and compress the folder into an archive
-
 ```bash
-python setup.py bdist_egg [UPDATE: NOT NEEDED]
 cd ..
 tar -czvf model_name-x.x.x.tar.gz credentialdigger_model_template
 ```
