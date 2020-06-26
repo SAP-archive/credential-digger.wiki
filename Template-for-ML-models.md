@@ -60,7 +60,7 @@ tar -czvf model_name-x.x.x.tar.gz credentialdigger_model_template
 
 Example:
 ```
-cd .. && tar -czvf path_model-1.0.0.tar.gz path_model-1.0.0
+cd .. && tar -czvf path_model-1.0.0.tar.gz personal_model-1.0.0
 ```
 
 Publish the file `.tar.gz` somewhere.
@@ -72,11 +72,11 @@ export modelname=https://........
 
 Example:
 ```
-export path_model=https://127.0.0.1:5000/models/path_model-1.0.0.tar.gz
+export personal_model=https://127.0.0.1:5000/models/personal_model-1.0.0.tar.gz
 ```
 
 Download and install the model (don't run this command from the
-credentialdigger installation folder)
+credentialdigger installation folder), unless you installed _credentialdigger_ via pip
 
 ```
 python -m credentialdigger download modelname
@@ -84,5 +84,15 @@ python -m credentialdigger download modelname
 
 Example:
 ```
+python -m credentialdigger download personal_model
+```
+
+## Example
+
+A pre-trained File Path model is available [here](https://github.com/SAP/credential-digger/releases/download/v1.0.0/path_model-1.0.0.tar.gz).
+
+It has been generated as illustrated above, and it can be installed as:
+```
+export path_model=https://github.com/SAP/credential-digger/releases/download/v1.0.0/path_model-1.0.0.tar.gz
 python -m credentialdigger download path_model
 ```
