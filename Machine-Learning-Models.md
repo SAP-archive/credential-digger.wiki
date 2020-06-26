@@ -71,17 +71,19 @@ The tool supports the following models.
 
 ## Path Model
 
-![Path Model process](https://github.wdf.sap.corp/raw/SMASH/sccs-python-all-in-one/master/github_assets/path_model.png)
+![Path Model process](https://raw.githubusercontent.com/SAP/credential-digger/master/github_assets/path_model.png)
 
-The path model classifies a discovery as false positive according to its file path.
+The File Path Model classifies a discovery as false positive according to its file path.
 
 The path is first processed in order to extract all the words contained in the path (the extension is not considered). Then, each word is converted into its root. Finally, the roots of the words are used for the ML classification.
 
+A pre-trained Path Model is available [here](https://github.com/SAP/credential-digger/releases/download/v1.0.0/path_model-1.0.0.tar.gz).
+
 ## Snippet Model
 
-![Snippet Model process](https://github.wdf.sap.corp/raw/SMASH/sccs-python-all-in-one/master/github_assets/snippet_model.png)
+![Snippet Model process](https://raw.githubusercontent.com/SAP/credential-digger/master/github_assets/snippet_model.png)
 
-The snippet model classifies a discovery as false positive according to the line of code detected as possible leak in the commit. **The goal of the snippet model is to classify false positive passwords** (it can be used also with tokens, but its precision is lower).
+The snippet model classifies a discovery as false positive according to its code snippet, i.e., the line of code detected as a possible leak in the commit. **The goal of the snippet model is to classify false positive passwords** (it can be used also with tokens, but its precision is lower).
 
 First, during the preprocessing phase, it checks the extension of the file. If this extension is a known programming language (e.g., .py, .java, etc.), then it checks whether there are quotes in the snippet or not. In fact, if the snippet does not contain quotes, then there is no hardcoded string (and thus, no hardcoded password). So, we assume that this leads to a false positive discovery.
 
