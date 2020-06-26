@@ -5,7 +5,8 @@
 2. Instantiate the client
    ```python
    from credentialdigger.cli import Client
-   c = Client(host='xxx.xxx.xxx.xxx', port=NUM, dbname='mydbname', user='myusername', password='mypassword')
+
+   c = Client(dbhost='xxx.xxx.xxx.xxx', dbport=NUM, dbname='mydbname', dbuser='myusername', dbpassword='mypassword')
    ```
 
 3. [OPTIONAL] Add the repository
