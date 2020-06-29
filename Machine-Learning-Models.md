@@ -4,16 +4,16 @@ Models need an implementation (in `credentialdigger/models` folder) and binaries
 
 ## Model implementation
 
-Every model needs its implementation class. This class must extend [`BaseModel`](https://github.wdf.sap.corp/SMASH/sccs-python-all-in-one/blob/master/credentialdigger/models/base_model.py).
+Every model needs its implementation class. This class must extend [`BaseModel`](https://github.com/SAP/credential-digger/blob/master/credentialdigger/models/base_model.py).
 Moreover, every model implementation needs a classifier that will be used by the class to classify the discoveries as false positive.
 
-Refer to the [`PathModel`](https://github.wdf.sap.corp/SMASH/sccs-python-all-in-one/blob/master/credentialdigger/models/path_model/path_model.py) for an example of model class implementation.
+Refer to the [`PathModel`](https://github.com/SAP/credential-digger/blob/master/credentialdigger/models/path_model/path_model.py) for an example of model class implementation.
 
 Please note that the models work with `fasttext`.
 
 ### Structure
 
-Every model class implementation must appear in its own directory (e.g., `credentialdigger/models/path_model`). The class name must then be imported in [`credentialdigger/models/__init__.py`](https://github.wdf.sap.corp/SMASH/sccs-python-all-in-one/blob/master/credentialdigger/models/__init__.py), such that the model can be dynamically loaded by the `ModelManager` during the scan of a repository.
+Every model class implementation must appear in its own directory (e.g., `credentialdigger/models/path_model`). The class name must then be imported in [`credentialdigger/models/__init__.py`](https://github.com/SAP/credential-digger/blob/master/credentialdigger/models/__init__.py), such that the model can be dynamically loaded by the `ModelManager` during the scan of a repository.
 
 ### Step-by-step
 
@@ -22,9 +22,9 @@ Every model class implementation must appear in its own directory (e.g., `creden
 - The class must extend `BaseModel`:
   - It is initialized with the name of the model and name of the binary files used for the classification of the discovery (e.g., the `PathModel` class requires the binary file called `model_path.bin` in the binary folder model `path_model`)
   - It must override the `analyze` method. This method receives a discovery (python dictionary) as input, and returns a boolean as output (i.e., `True` if this discovery is classified as false positive)
-- **Update the [`__init__.py`](https://github.wdf.sap.corp/SMASH/sccs-python-all-in-one/blob/master/credentialdigger/models/__init__.py) file** (the same way done for the `PathModel`)
+- **Update the [`__init__.py`](https://github.com/SAP/credential-digger/blob/master/credentialdigger/models/__init__.py) file** (the same way done for the `PathModel`)
 
-Refer to [`credentialdigger/models/path_model/path_model.py`](https://github.wdf.sap.corp/SMASH/sccs-python-all-in-one/blob/master/credentialdigger/models/path_model/path_model.py) for an example.
+Refer to [`credentialdigger/models/path_model/path_model.py`](https://github.com/SAP/credential-digger/blob/master/credentialdigger/models/path_model/path_model.py) for an example.
 
 
 ## Model binaries
