@@ -93,6 +93,7 @@ Finally, in case the the snippet was not classified as false positive during the
 A first model, called _extractor_, extracts a pair of words (key; value) from the snippet. Then, a second model, called _classifier_, classifies these words.
 
 The base snippet model binaries include both a pre-trained extractor and a pre-trained classifier. Yet, it is possible to improve the precision of the classifier by generating a ad-hoc extractor, based on the stylometry of the repository. More details are given in [the extractor section](#snippet-model-extractor).
+
 A pre-trained Snippet Model is available [here](https://github.com/SAP/credential-digger/releases/download/SM-v1.0.0/snippet_model-1.0.0.tar.gz).
 
 ## Snippet Extractor Model Generator
