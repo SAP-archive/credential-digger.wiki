@@ -1,1 +1,1 @@
-Welcome to the credential-digger wiki!
+Welcome to the Credential Digger wiki!
