@@ -73,23 +73,22 @@ The tool supports the following models.
 
 <img src="https://raw.githubusercontent.com/SAP/credential-digger/master/github_assets/path_model.png" width="500" />
 
-The File Path Model classifies a discovery as false positive according to its file path.
+The Path Model classifies a discovery as false positive according to its file path.
 
 The path is first processed in order to extract all the words contained in the path (the extension is not considered). Then, each word is converted into its root. Finally, the roots of the words are used for the ML classification.
 
 A pre-trained Path Model is available [here](https://github.com/SAP/credential-digger/releases/download/v1.0.0/path_model-1.0.0.tar.gz).
 
 ## Snippet Model
-
-![Snippet Model process](https://raw.githubusercontent.com/SAP/credential-digger/master/github_assets/snippet_model.png)
+<img src="https://raw.githubusercontent.com/SAP/credential-digger/master/github_assets/snippet_model.png" width="500" />
 
 The snippet model classifies a discovery as false positive according to its code snippet, i.e., the line of code detected as a possible leak in the commit. **The goal of the snippet model is to classify false positive passwords** (it can be used also with tokens, but its precision is lower).
 
-First, during the preprocessing phase, it checks the extension of the file. If this extension is a known programming language (e.g., .py, .java, etc.), then it checks whether there are quotes in the snippet or not. In fact, if the snippet does not contain quotes, then there is no hardcoded string (and thus, no hardcoded password). So, we assume that this leads to a false positive discovery.
+Before the actual machine learning, we have some heuristics to discard some obvious cases:
+- First, during the preprocessing phase, we check the extension of the file. If this extension is a known programming language (e.g., .py, .java, etc.), then it checks whether there are quotes in the snippet or not. In fact, if the snippet does not contain quotes, then there is no hardcoded string (and thus, no hardcoded password). So, we assume that this leads to a false positive discovery.
+- Second, we check the first word contained in the snippet. If this word is a known keyword (e.g., class, function, def, etc.) then we assume this snippet is a false positive.
 
-Second, still during the pre-processing phase, it checks the first word contained in the snippet. If this word is a known keyword (e.g., class, function, def, etc.) then we assume this snippet is a false positive.
-
-Finally, in case the the snippet was not classified as false positive during the pre-processing phase, the model classifies it using ML.
+Finally, in case the the snippet was not classified as false positive during heuristic phase, we apply the machine learning model.
 A first model, called _extractor_, extracts a pair of words (key; value) from the snippet. Then, a second model, called _classifier_, classifies these words.
 
 The base snippet model binaries include both a pre-trained extractor and a pre-trained classifier. Yet, it is possible to improve the precision of the classifier by generating a ad-hoc extractor, based on the stylometry of the repository. More details are given in [the extractor section](#snippet-model-extractor).
