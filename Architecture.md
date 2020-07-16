@@ -1,5 +1,3 @@
-## Architecture
-
 Credential Digger finds credentials hardcoded in a repository.
 The tool is composed of:
 - Postgres database
