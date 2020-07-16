@@ -71,7 +71,7 @@ The tool supports the following models.
 
 ## Path Model
 
-<img src="https://raw.githubusercontent.com/SAP/credential-digger/master/github_assets/path_model.png" width="1000" />
+<img src="https://raw.githubusercontent.com/SAP/credential-digger/master/github_assets/path_model.png" width="500" />
 
 The File Path Model classifies a discovery as false positive according to its file path.
 
