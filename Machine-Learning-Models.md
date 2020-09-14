@@ -1,4 +1,6 @@
-Machine learning models can be used to reduce the number of discoveries to be manually flagged. In particular, models automatically classify discoveries as false positive.
+Since regex scanners are prone to produce a lot of false positive discoveries,
+machine learning models can be used to reduce the number of discoveries to be manually analysed.
+In particular, models automatically classify discoveries as `false_positive`.
 
 Models need an implementation (in `credentialdigger/models` folder) and binaries (in `credentialdigger/models_data` folder).
 
@@ -11,6 +13,9 @@ Refer to the [`PathModel`](https://github.com/SAP/credential-digger/blob/master/
 
 Please note that the models work with `fasttext`.
 
+In [keras-models](https://github.com/SAP/credential-digger/tree/keras_models) branch we supported also Keras.
+Yet, this branch has not been actively maintained after `v1.0.3`.
+
 ### Structure
 
 Every model class implementation must appear in its own directory (e.g., `credentialdigger/models/path_model`). The class name must then be imported in [`credentialdigger/models/__init__.py`](https://github.com/SAP/credential-digger/blob/master/credentialdigger/models/__init__.py), such that the model can be dynamically loaded by the `ModelManager` during the scan of a repository.
@@ -20,7 +25,7 @@ Every model class implementation must appear in its own directory (e.g., `creden
 - Dedicate a new folder to the model, located in `credentialdigger/models` (e.g., `credentialdigger/models/path_model` for the `PathModel`)
   - The class files (i.e., the implementation) should appear in this folder
 - The class must extend `BaseModel`:
-  - It is initialized with the name of the model and name of the binary files used for the classification of the discovery (e.g., the `PathModel` class requires the binary file called `model_path.bin` in the binary folder model `path_model`)
+  - It is initialized with the name of the model and name of the binary files used for the classification of the discovery (e.g., the `PathModel` class requires the binary file called `path_model.bin` in the binary folder model `path_model`)
   - It must override the `analyze` method. This method receives a discovery (python dictionary) as input, and returns a boolean as output (i.e., `True` if this discovery is classified as false positive)
 - **Update the [`__init__.py`](https://github.com/SAP/credential-digger/blob/master/credentialdigger/models/__init__.py) file** (the same way done for the `PathModel`)
 
