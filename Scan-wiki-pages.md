@@ -2,11 +2,17 @@
 
 1. Install the dependencies (possibly using a virtualenv)
 
-2. Instantiate the client
+2. Instantiate the client (either Postgres or sqlite)
    ```python
-   from credentialdigger.cli import Client
+   from credentialdigger import PgClient
 
-   c = Client(dbhost='xxx.xxx.xxx.xxx', dbport=NUM, dbname='mydbname', dbuser='myusername', dbpassword='mypassword')
+   c = PgClient(dbhost='xxx.xxx.xxx.xxx', dbport=NUM, dbname='mydbname', dbuser='myusername', dbpassword='mypassword')
+   ```
+   or 
+   ```python
+   from credentialdigger import SqliteClient
+
+   c = SqliteClient(path='/path/to/data.db')
    ```
 
 3. [OPTIONAL] Add the repository
@@ -21,6 +27,6 @@
                                  scanner=SCANNER,
                                  models=MODELS,
                                  exclude=NO_RULES,
-                                 verbose=VERBOSE)
+                                 debug=DEBUG)
    ```
    Wiki pages are scanned in the same way that repositories are (refer to [[Scan a repository|Scan a repository]]).
