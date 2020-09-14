@@ -8,3 +8,15 @@ Refer to [[Machine Learning Models|Machine Learning Models]] for the complete ex
 ```bash
 python -m credentialdigger download model_name
 ```
+
+## Add rules
+
+## Scan
+
+Launch a scan on-the-fly.
+You can either use a Postgres database (in this case you have to export environment variables with its referents) or sqlite (add it as argument).
+
+```bash
+python -m credentialdigger scan https://github.com/user/repo --debug
+```
+
