@@ -76,3 +76,7 @@ Arguments:
 - CATEGORY, MODELS, EXCLUDE, GENERATOR, and DEBUG work same as in `scan` method.
 - USERNAME: the username as appearing on GitHub. All the repositories in this account will be considered for the scan
 - FORKS: True if we want to scan also forked repositories, False otherwise (the default choice)
+
+Output:
+`new_repos_discoveries` is a dictionary, where keys are urls of the repositories scanned, and, for each repository, its value is a
+ list of ids of discoveries that have automatically been inserted into the db as new (i.e., the return value from the `scan` function).
