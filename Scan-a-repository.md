@@ -53,3 +53,26 @@
        c.update(disc_id, 'new state')
    ```
    Refer to [[States|States]] for the states supported by the system.
+
+
+## Scan user's repositories
+
+Credentialdigger also provides a method to scan all the repositories belonging to a user.
+The default scanner used for this process is the git scanner.
+
+After instantiating the client, this scan can be run as follows:
+
+```python
+new_repos_discoveries = c.scan_user(username=GITHUB_USERNAME,
+                                    category=CATEGORY,
+                                    models=MODELS,
+                                    exclude=NO_RULES,
+                                    generate_snippet_extractor=GENERATOR,
+                                    debug=DEBUG,
+                                    forks=FORKS)
+```
+
+Arguments:
+- CATEGORY, MODELS, EXCLUDE, GENERATOR, and DEBUG work same as in `scan` method.
+- USERNAME: the username as appearing on GitHub. All the repositories in this account will be considered for the scan
+- FORKS: True if we want to scan also forked repositories, False otherwise (the default choice)
