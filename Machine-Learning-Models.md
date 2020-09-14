@@ -13,7 +13,7 @@ Refer to the [`PathModel`](https://github.com/SAP/credential-digger/blob/master/
 
 Please note that the models work with `fasttext`.
 
-In [keras-models](https://github.com/SAP/credential-digger/tree/keras_models) branch we supported also Keras.
+In the [keras-models](https://github.com/SAP/credential-digger/tree/keras_models) branch we supported also Keras.
 Yet, this branch has not been actively maintained after `v1.0.3`.
 
 ### Structure
@@ -82,9 +82,10 @@ The Path Model classifies a discovery as false positive according to its file pa
 
 The path is first processed in order to extract all the words contained in the path (the extension is not considered). Then, each word is converted into its root. Finally, the roots of the words are used for the ML classification.
 
-A pre-trained Path Model is available [here](https://github.com/SAP/credential-digger/releases/download/v1.0.0/path_model-1.0.0.tar.gz).
+A pre-trained Path Model is available [here](https://github.com/SAP/credential-digger/releases/download/PM-v1.0.1/path_model-1.0.1.tar.gz).
 
 ## Snippet Model
+
 <img src="https://raw.githubusercontent.com/SAP/credential-digger/master/github_assets/snippet_model.png" width="500" />
 
 The snippet model classifies a discovery as false positive according to its code snippet, i.e., the line of code detected as a possible leak in the commit. **The goal of the snippet model is to classify false positive passwords** (it can be used also with tokens, but its precision is lower).
