@@ -13,7 +13,7 @@ path_model-1.0.0
      |- __init__.py
      |- meta.json
      `- path_model-1.0.0
-         `- model_path.bin
+         `- path_model.bin
 ```
 
 ### Metafile
@@ -30,7 +30,7 @@ path_model-1.0.0
     "author": "Author name",
     "email": "contact@example.com",
     "url": "https://example.com",
-    "license": "Apache2"
+    "license": "Apache 2"
 }
 ```
 
@@ -91,7 +91,7 @@ python -m credentialdigger download personal_model
 
 A pre-trained File Path model is available [here](https://github.com/SAP/credential-digger/releases/download/v1.0.0/path_model-1.0.0.tar.gz).
 
-It has been generated as illustrated above, and it can be installed as:
+It has been generated as illustrated above, and it can be installed as follows:
 ```
 export path_model=https://github.com/SAP/credential-digger/releases/download/v1.0.0/path_model-1.0.0.tar.gz
 python -m credentialdigger download path_model
