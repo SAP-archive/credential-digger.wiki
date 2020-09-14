@@ -9,12 +9,6 @@ Refer to [[Machine Learning Models|Machine Learning Models]] for the complete ex
 python -m credentialdigger download model_name
 ```
 
-## Add rules
-Add rules to the db.
-```bash
-python -m add_rules /path/to/rules.yml
-```
-
 
 ## Scan
 
@@ -123,4 +117,31 @@ public class credentialdigger{
         }
     }
 }
+```
+
+
+## Add rules
+
+Add scanning rules on-the-fly. You can either use a Postgres database (in this case you have to export environment variables with its referents) or sqlite (add it as argument), same as for the `scan` operation.
+
+### Usage
+
+The `add_rules` module adds scanning rules from a file to the database.
+This module supports both Sqlite & Postgres databases.
+
+#### Arguments
+
+```bash
+  path_to_rules       <Required> The path of the file that contains the rules.
+  
+  --sqlite DB_PATH    <Optional> If specified, use the sqlite client and
+                      the db passed as argument (otherwise use postgres)
+```
+
+#### Example 
+
+```bash
+python -m add_rules /path/to/rules.yml
+or
+python -m add_rules /path/to/rules.yml --sqlite /path/to/data.db
 ```
