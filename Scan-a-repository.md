@@ -2,11 +2,17 @@
 
 1. Install the dependencies (possibly using a virtualenv)
 
-2. Instantiate the client
+2. Instantiate the client (either Postgres or sqlite)
    ```python
-   from credentialdigger.cli import Client
+   from credentialdigger import PgClient
 
-   c = Client(dbhost='xxx.xxx.xxx.xxx', dbport=NUM, dbname='mydbname', dbuser='myusername', dbpassword='mypassword')
+   c = PgClient(dbhost='xxx.xxx.xxx.xxx', dbport=NUM, dbname='mydbname', dbuser='myusername', dbpassword='mypassword')
+   ```
+   or 
+   ```python
+   from credentialdigger import SqliteClient
+
+   c = SqliteClient(path='/path/to/data.db')
    ```
 
 3. [OPTIONAL] Add the repository
@@ -23,7 +29,7 @@
                             exclude=NO_RULES,
                             force=FORCE,
                             generate_snippet_extractor=GENERATOR,
-                            verbose=VERBOSE)
+                            debug=DEBUG)
    ```
    Arguments:
    - REPO_URL: the url of the repo we want to scan.
@@ -33,7 +39,7 @@
    - NO_RULES: A list of ids of rules that we do not want to use. For instance, if we want to use all the *keywords* rules except the one with id=5, then we set CATEGORY equal to *keywords* and NO_RULES equal to *[5]*. If this argument is not set, then use all the rules as explained in CATEGORY
    - FORCE: True if we want to force the complete scan of a repository. Indeed, in case the repository has already been scanned, we would consider only the new commits
    - GENERATOR: True if we want to generate an adapted extractor for the snippet model. This only works if the `SnippetModel` is in MODELS, and if there are still discoveries to classify when the time for the `SnippetModel` comes
-   - VERBOSE: True if we want visual feedbacks (progress bars) when the scan is in progress, False otherwise (the default choice)
+   - DEBUG: True if we want visual feedbacks (progress bars) when the scan is in progress, False otherwise (the default choice)
 
    Output:  
    `new_discoveries` is a list of ids of discoveries that have automatically been inserted into the db as `new`. If we set MODELS, then the discoveries classified as false positives are automatically updated in the db (as `false_positive`) without user intervention, and do not appear in `new_discoveries`.
