@@ -7,13 +7,14 @@ Each rule comprises a regex (that will be searched in the commits), a category, 
 
 1. Download the `rules` [file](https://github.com/SAP/credential-digger/blob/master/ui/backend/rules.yml)
 2. Add the rules to the database via the CLI
-```bash
-python -m credentialdigger add_rules rules.yml --sqlite /path/to/data.db
-```
-or (please make sure that a Postgres instance is running)
-```bash
-python -m credentialdigger add_rules rules.yml
-```
+   ```bash
+   python -m credentialdigger add_rules rules.yml --sqlite /path/to/data.db
+   ```
+   or (please make sure that a Postgres instance is running)
+
+   ```bash
+   python -m credentialdigger add_rules rules.yml
+   ```
 
 
 ### Advanced method
