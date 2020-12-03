@@ -138,10 +138,16 @@ This module supports both Sqlite & Postgres databases.
                       the db passed as argument (otherwise use postgres)
 ```
 
-#### Example 
+### Examples 
+
+#### base
 
 ```bash
 python -m add_rules /path/to/rules.yml
-or
+```
+
+#### sqlite database
+
+```bash
 python -m add_rules /path/to/rules.yml --sqlite /path/to/data.db
 ```
