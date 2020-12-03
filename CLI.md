@@ -1,5 +1,5 @@
 Credentialdigger offers some base functionalities with a command line interface.
-Obviously, you need to install the `credentialdigger` package first. You can refer to the `README.md` for .
+Obviously, you need to install the `credentialdigger` package first. You can refer to the `README.md` for this.
 
 ## Download
 Download and link a machine learning model.
@@ -45,8 +45,9 @@ The scan command enables us to scan a git repo directly via the command line. It
                         detection. Cannot accept empty lists.
   --exclude EXCLUDE [EXCLUDE ...]
                         <Optional> A list of rules to exclude
-  --force               <Optional> Force a complete re-scan of the repository,
-                        in case it has already been scanned previously
+  --force               <Optional> Force a complete re-scan of the repository.
+                        Without it, in case the repository has already been 
+                        scanned, we would consider only the new commits
   --debug               <Optional> Flag used to decide whether to visualize
                         the progressbars during the scan (e.g., during the
                         insertion of the detections in the db)
