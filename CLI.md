@@ -19,7 +19,7 @@ You can either use a Postgres database (in this case you have to export environm
 
 - The package has to be already installed (refer to the `README.md` for the instructions)
 - The environment variables have to be exported in order to use the Postgres client (Reference : `.env.sample`)
-- You can export the variables, if not done already, this way:
+- You can export the variables, if not done already, with the following bash commands:
 
 ```bash
 set -a
