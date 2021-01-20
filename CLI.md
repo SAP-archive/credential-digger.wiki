@@ -1,7 +1,17 @@
 Credentialdigger offers some base functionalities with a command line interface.
 Obviously, you need to install the `credentialdigger` package first. You can refer to the `README.md` for this.
 
-## Download
+All the commands support both sqlite and postgres databases. In order to use sqlite you will need to set the path of the db as argument (`--sqlite /path/to/data.db`), whereas for postgres you can either export all the credentials as environment variables or pass an `.env` file as argument (more on this later).
+
+- Download models
+- Add rules
+- Scan repository
+- Scan user
+- Scan wiki
+
+
+
+## Download models
 Download and link a machine learning model.
 Refer to [[Machine Learning Models|Machine Learning Models]] for the complete explanation of how machine learning models work.
 
@@ -10,28 +20,44 @@ python -m credentialdigger download model_name
 ```
 
 
-## Scan
 
-Launch a scan on-the-fly.
-You can either use a Postgres database (in this case you have to export environment variables with its referents) or sqlite (add it as argument).
+## Add rules
 
-### Requirements
-
-- The package has to be already installed (refer to the `README.md` for the instructions)
-- The environment variables have to be exported in order to use the Postgres client (Reference : `.env.sample`)
-- You can export the variables, if not done already, with the following bash commands:
+Add the rules contained in a file, that will be used to scan a repository.
 
 ```bash
-set -a
-. ./.env
-set +a
+  path_to_rules       <Required> The path of the file that contains the rules.
+  
+  --sqlite DB_PATH    <Optional> If specified, use the sqlite client and
+                      the db passed as argument (otherwise use postgres)
 ```
 
-### Usage
+Sqlite:
 
-#### Arguments
+```bash
+# Add the rules to the database using sqlite
+python -m credentialdigger add_rules /path/to/rules.yml --sqlite /path/to/mydata.db
+```
 
-The scan command enables us to scan a git repo directly via the command line. It also is customizable, and takes multiple arguments:
+Postgres:
+
+```bash
+# Add the rules to the database using postgres
+export POSTGRES_USER=...
+export ...
+python -m credentialdigger add_rules /path/to/rules.yml
+
+or
+
+# Add the rules to the database using postgres and an environment file
+python -m credentialdigger add_rules /path/to/rules.yml --dotenv /path/to/.env
+```
+
+
+
+## Scan a repository
+
+The scan command allows to scan a git repo directly via the command line. It can accept multiple arguments:
 
 ```
   repo_url              <Required> The URL of the git repository to be
@@ -58,26 +84,21 @@ The scan command enables us to scan a git repo directly via the command line. It
                         extractor model
   --sqlite DB_PATH      <Optional> If specified, use the sqlite client and
                         the db passed as argument
+  --dotenv ENV_PATH     <Optional> If specified, use the postgres client and
+                        the credentials contained in the file at `ENV_PATH`
 ```
 
-### Examples
-
-#### sqlite database
+Sqlite:
 
 ```bash
-python -m credentialdigger scan https://github.com/user/repo --sqlite /path/to/data.db
+python -m credentialdigger scan https://github.com/user/repo --sqlite /path/to/mydata.db --models PathModel SnippetModel
 ```
 
-#### debug mode
+Postgres:
 
 ```bash
-python -m credentialdigger scan https://github.com/user/repo --debug
-```
-
-#### Specifying models
-
-```bash
-python -m credentialdigger scan https://github.com/user/repo/ --models SnippetModel PathModel --debug
+export POSTGRES_USER=...  # either export variables or use --dotenv
+python -m credentialdigger scan https://github.com/user/repo [--dotenv /path/to/my/.env] --models PathModel SnippetModel
 ```
 
 ### Extras
@@ -121,34 +142,39 @@ public class credentialdigger{
 ```
 
 
-## Add rules
 
-Add scanning rules on-the-fly. You can either use a Postgres database (in this case you have to export environment variables with its referents) or sqlite (add it as argument), same as for the `scan` operation.
+## Scan a user
 
-### Usage
+Scan all the public repositories of a user. All the arguments are same as in `scan`.
 
-The `add_rules` module adds scanning rules from a file to the database.
-This module supports both Sqlite & Postgres databases.
-
-#### Arguments
+Sqlite:
 
 ```bash
-  path_to_rules       <Required> The path of the file that contains the rules.
-  
-  --sqlite DB_PATH    <Optional> If specified, use the sqlite client and
-                      the db passed as argument (otherwise use postgres)
+python -m credentialdigger scan_user username --sqlite /path/to/mydata.db --models PathModel SnippetModel
 ```
 
-### Examples 
-
-#### base
+Postgres:
 
 ```bash
-python -m add_rules /path/to/rules.yml
+export POSTGRES_USER=...  # either export variables or use --dotenv
+python -m credentialdigger scan_user username [--dotenv /path/to/my/.env] --models PathModel SnippetModel
 ```
 
-#### sqlite database
+
+
+## Scan wiki page
+
+Scan the wiki page of a project. All the arguments are same as in `scan`.
+
+Sqlite:
 
 ```bash
-python -m add_rules /path/to/rules.yml --sqlite /path/to/data.db
+python -m credentialdigger scan_wiki https://github.com/user/repo --sqlite /path/to/mydata.db
+```
+
+Postgres:
+
+```bash
+export POSTGRES_USER=...  # either export variables or use --dotenv
+python -m credentialdigger scan_wiki https://github.com/user/repo [--dotenv /path/to/my/.env]
 ```
