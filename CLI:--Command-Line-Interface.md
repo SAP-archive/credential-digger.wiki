@@ -3,11 +3,11 @@ Obviously, you need to install the `credentialdigger` package first. You can ref
 
 All the commands support both sqlite and postgres databases. In order to use sqlite you will need to set the path of the db as argument (`--sqlite /path/to/data.db`), whereas for postgres you can either export all the credentials as environment variables or pass an `.env` file as argument (more on this later).
 
-- Download models
-- Add rules
-- Scan repository
-- Scan user
-- Scan wiki
+- [Download models](#download-models)
+- [Add rules](#add-rules)
+- [Scan a repository](#scan-a-repository)
+- [Scan a user](#scan-a-user)
+- [Scan wiki page](#scan-wiki-page)
 
 
 
@@ -53,6 +53,8 @@ or
 python -m credentialdigger add_rules /path/to/rules.yml --dotenv /path/to/.env
 ```
 
+> **TIP:** if your env file is in the current directory and it's named `.env`, you don't need to specify the `--dotenv` parameter.
+
 
 
 ## Scan a repository
@@ -82,6 +84,9 @@ The scan command allows to scan a git repo directly via the command line. It can
                         the SnippetModel. The extractor is generated using the
                         ExtractorGenerator. If `False`, use the pre-trained
                         extractor model
+  --git_token GIT_TOKEN
+                        <Optional> Git personal access token to authenticate to 
+                        the git server
   --sqlite DB_PATH      <Optional> If specified, use the sqlite client and
                         the db passed as argument
   --dotenv ENV_PATH     <Optional> If specified, use the postgres client and
@@ -145,7 +150,13 @@ public class credentialdigger{
 
 ## Scan a user
 
-Scan all the public repositories of a user. All the arguments are same as in `scan`.
+Scan all the public repositories of a user. The arguments are the same as in `scan` plus the following:
+
+```bash
+  --forks               Scan also repositories forked by this user
+  --api_endpoint API_ENDPOINT
+                        API endpoint of the git server
+```
 
 Sqlite:
 
@@ -164,7 +175,7 @@ python -m credentialdigger scan_user username [--dotenv /path/to/my/.env] --mode
 
 ## Scan wiki page
 
-Scan the wiki page of a project. All the arguments are same as in `scan`.
+Scan the wiki page of a project. All the arguments are the same as in `scan`.
 
 Sqlite:
 
