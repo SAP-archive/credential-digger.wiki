@@ -26,10 +26,14 @@ python -m credentialdigger download model_name
 Add the rules contained in a file, that will be used to scan a repository.
 
 ```bash
-  path_to_rules       <Required> The path of the file that contains the rules.
-  
-  --sqlite DB_PATH    <Optional> If specified, use the sqlite client and
-                      the db passed as argument (otherwise use postgres)
+  path_to_rules    <Required> The path of the file that contains the rules.
+
+  --dotenv DOTENV  <Optional> The path to the .env file which will be used in all
+                   commands. If not specified, the one in the current
+                   directory will be used (if present).
+  --sqlite SQLITE  <Optional> If specified, scan the repo using the sqlite client 
+                   passing as argument the path of the db. Otherwise, use postgres
+                   (must be up and running)
 ```
 
 Sqlite:
@@ -153,9 +157,9 @@ public class credentialdigger{
 Scan all the public repositories of a user. The arguments are the same as in `scan` plus the following:
 
 ```bash
-  --forks               Scan also repositories forked by this user
+  --forks               <Optional> Scan also repositories forked by this user
   --api_endpoint API_ENDPOINT
-                        API endpoint of the git server
+                        <Optional> API endpoint of the git server
 ```
 
 Sqlite:
