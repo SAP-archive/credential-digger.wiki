@@ -9,7 +9,7 @@ The tool is composed of:
 The database is structured in the following way (arrows point to foreign keys).
 Both Postgres and Sqlite are supported.
 
-<img src="https://raw.githubusercontent.com/SAP/credential-digger/main/github_assets/database.png" width="500" />
+<img src="https://raw.githubusercontent.com/SAP/credential-digger/main/github_assets/database.png" width="700" />
 
 
 ### Project structure
