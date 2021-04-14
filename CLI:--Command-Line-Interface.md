@@ -68,33 +68,34 @@ The scan command allows to scan a git repo directly via the command line. It can
 ```
   repo_url              <Required> The URL of the git repository to be
                         scanned.
-  -h, --help            show this help message and exit
-  --category CATEGORY   <Optional> If specified, scan the repo using all the
-                        rules of this category, otherwise use all the rules in
-                        the db
+  --dotenv DOTENV       The path to the .env file which will be used in all
+                        commands. If not specified, the one in the current
+                        directory will be used (if present).
+  --sqlite SQLITE       If specified, scan the repo using the sqlite client
+                        passing as argument the path of the db. Otherwise, use
+                        postgres (must be up and running)
+  --category CATEGORY   If specified, scan the repo using all the rules of
+                        this category, otherwise use all the rules in the db
   --models MODELS [MODELS ...]
-                        <Optional> A list of models for the ML false positives
-                        detection. Cannot accept empty lists.
+                        A list of models for the ML false positives detection.
+                        Cannot accept empty lists.
   --exclude EXCLUDE [EXCLUDE ...]
-                        <Optional> A list of rules to exclude
-  --force               <Optional> Force a complete re-scan of the repository.
-                        Without it, in case the repository has already been 
-                        scanned, we would consider only the new commits
-  --debug               <Optional> Flag used to decide whether to visualize
-                        the progressbars during the scan (e.g., during the
+                        A list of rules to exclude
+  --debug               Flag used to decide whether to visualize the
+                        progressbars during the scan (e.g., during the
                         insertion of the detections in the db)
+  --git_token GIT_TOKEN
+                        Git personal access token to authenticate to the git
+                        server
+  --local               If True, get the repository from a local directory
+                        instead of the web
+  --force               Force a complete re-scan of the repository, in case it
+                        has already been scanned previously
   --generate_snippet_extractor
-                        <Optional> Generate the extractor model to be used in
-                        the SnippetModel. The extractor is generated using the
+                        Generate the extractor model to be used in the
+                        SnippetModel. The extractor is generated using the
                         ExtractorGenerator. If `False`, use the pre-trained
                         extractor model
-  --git_token GIT_TOKEN
-                        <Optional> Git personal access token to authenticate to 
-                        the git server
-  --sqlite DB_PATH      <Optional> If specified, use the sqlite client and
-                        the db passed as argument
-  --dotenv ENV_PATH     <Optional> If specified, use the postgres client and
-                        the credentials contained in the file at `ENV_PATH`
 ```
 
 Sqlite:
@@ -192,4 +193,14 @@ Postgres:
 ```bash
 export POSTGRES_USER=...  # either export variables or use --dotenv
 python -m credentialdigger scan_wiki https://github.com/user/repo [--dotenv /path/to/my/.env]
+```
+
+## Scan local files and directories
+
+The 'scan_path' module can be used to scan a local directory or file on the fly from the terminal.
+
+Sqlite:
+
+```bash
+python -m credentialdigger scan_path path/to/scan --max_depth 10 --exclude tests/*
 ```
