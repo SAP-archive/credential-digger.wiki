@@ -24,7 +24,6 @@
    ```python
    new_discoveries = c.scan_wiki(repo_url=REPO_URL,
                                  category=CATEGORY,
-                                 scanner=SCANNER,
                                  models=MODELS,
                                  exclude=EXCLUDE_RULES,
                                  debug=DEBUG)
