@@ -1,9 +1,34 @@
 Welcome to the Credential Digger wiki!
 
+Here is an index of the wiki.
+
+## Usage
+
 The project supports several major scanning features accessible through three different user interfaces.
 
-# User interfaces
+### Setting up
+- [MacOS support](https://github.com/SAP/credential-digger/wiki/MacOS-support)
+- Installation instructions can be found in the [Readme](https://github.com/SAP/credential-digger)
+- [Preparation for the regex scanner's rules](https://github.com/SAP/credential-digger/wiki/Rules)
+
+### User interfaces
 - The package can be used **programmatically** through the [Python library](https://github.com/SAP/credential-digger#python-library-usage)
 - The **CLI** is available through the [pip installation](https://github.com/SAP/credential-digger#how-to-run) or [source installation](https://github.com/SAP/credential-digger#build-from-source)
 - The **web UI** can be accessed through the [Docker installation](https://github.com/SAP/credential-digger#docker-container) of Credential Digger
+
+### Features
+- [Scan an online repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository)
+- [Scan a local repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository) (with the `--local` option)
+- [Scan all repositories belonging to a user](https://github.com/SAP/credential-digger/wiki/Scan-a-repository#scan-users-repositories)
+- [Scan local files and directories](https://github.com/SAP/credential-digger/wiki/Scan-local-files-and-directories)
+
+## Architecture
+The following pages detail the architecture of the software.
+- [General architecture](https://github.com/SAP/credential-digger/wiki/Architecture)
+- [Available states](https://github.com/SAP/credential-digger/wiki/States)
+- [Available scanners](https://github.com/SAP/credential-digger/wiki/Scanners)
+- [Architecture and usage of the package's tests](https://github.com/SAP/credential-digger/wiki/Testing)
+- Machine Learning models:
+    - [General architecture](https://github.com/SAP/credential-digger/wiki/Machine-Learning-Models)
+    - [Template for the models](https://github.com/SAP/credential-digger/wiki/Template-for-ML-models)
 
