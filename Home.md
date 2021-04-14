@@ -1,6 +1,4 @@
-Welcome to the Credential Digger wiki!
-
-Here is an index of the wiki.
+Welcome to the Credential Digger wiki! Here is an index of the wiki.
 
 ## Usage
 
