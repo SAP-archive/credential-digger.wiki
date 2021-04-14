@@ -199,8 +199,6 @@ python -m credentialdigger scan_wiki https://github.com/user/repo [--dotenv /pat
 
 The 'scan_path' module can be used to scan a local directory or file on the fly from the terminal.
 
-Sqlite:
-
 ```bash
 python -m credentialdigger scan_path path/to/scan --max_depth 10 --exclude tests/*
 ```
