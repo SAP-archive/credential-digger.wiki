@@ -24,7 +24,6 @@
    ```python
    new_discoveries = c.scan(repo_url=REPO_URL,
                             category=CATEGORY,
-                            scanner=SCANNER,
                             models=MODELS,
                             exclude=EXCLUDE_RULES,
                             force=FORCE,
