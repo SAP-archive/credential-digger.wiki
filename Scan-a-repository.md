@@ -45,7 +45,7 @@
 ## Output
    `new_discoveries` is a list of ids of discoveries that have automatically been inserted into the db as `new`. If we set MODELS, then the discoveries classified as false positives are automatically updated in the db (as `false_positive`) without user intervention, and do not appear in `new_discoveries`.
 
-5. `new_discoveries` are supposed to be analyzed manually by the user, and their state will be manually changed by the user.
+`new_discoveries` are supposed to be analyzed manually by the user, and their state will be manually changed by the user.
    ```python
    for disc_id in new_discoveries:
        this_discovery = c.get_discovery(disc_id)
