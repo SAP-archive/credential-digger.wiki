@@ -17,7 +17,7 @@ Clone credential-digger project from GitHub. Change the version of hyperscan dep
 hyperscan==0.2.0
 ```
 
-Update [the function call responsible for the scan](https://github.com/SAP/credential-digger/blob/main/credentialdigger/scanners/git_scanner.py#L316) in order to work with bytes instead of strings, from
+Update [the function call responsible for the scan in the GitScanner](https://github.com/SAP/credential-digger/blob/main/credentialdigger/scanners/git_scanner.py#L316) in order to work with bytes instead of strings, from
 
 ```
 self.stream.scan(row,
@@ -28,6 +28,8 @@ to
 ```
 self.stream.scan(row.encode('utf-8'),
 ```
+
+and do the same with the [corresponding function in the FileScanner](https://github.com/SAP/credential-digger/blob/main/credentialdigger/scanners/file_scanner.py#L143).
 
 Indeed, this hyperscan version is not retro-compatible.
 
