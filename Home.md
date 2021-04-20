@@ -18,6 +18,7 @@ The project supports several major scanning features accessible through three di
 - [Scan an online repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository)
 - [Scan a local repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository) (with the `--local` option)
 - [Scan all repositories belonging to a user](https://github.com/SAP/credential-digger/wiki/Scan-a-repository#scan-users-repositories)
+- [Scan GitHub wikis](https://github.com/SAP/credential-digger/wiki/Scan-wiki-pages)
 - [Scan local files and directories](https://github.com/SAP/credential-digger/wiki/Scan-local-files-and-directories)
 
 ## Architecture
@@ -29,4 +30,6 @@ The following pages detail the architecture of the software.
 - Machine Learning models:
     - [General architecture](https://github.com/SAP/credential-digger/wiki/Machine-Learning-Models)
     - [Template for the models](https://github.com/SAP/credential-digger/wiki/Template-for-ML-models)
+- [Testing](https://github.com/SAP/credential-digger/wiki/Testing)
+
 
