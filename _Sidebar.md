@@ -1,0 +1,25 @@
+### Setup
+- [MacOS support](https://github.com/SAP/credential-digger/wiki/MacOS-support)
+- Installation instructions: [Readme](https://github.com/SAP/credential-digger)
+- [Preparation for the scanner's rules](https://github.com/SAP/credential-digger/wiki/Rules)
+
+### User interfaces
+- Programmatically through the [Python library](https://github.com/SAP/credential-digger#python-library-usage)
+- [CLI](https://github.com/SAP/credential-digger/wiki/CLI:--Command-Line-Interface)
+- Web UI through the [Docker installation](https://github.com/SAP/credential-digger#docker-container)
+
+### Features
+- [Scan an online repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository)
+- [Scan a local repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository) (with the `--local` option)
+- [Scan all repositories belonging to a user](https://github.com/SAP/credential-digger/wiki/Scan-a-repository#scan-users-repositories)
+- [Scan local files and directories](https://github.com/SAP/credential-digger/wiki/Scan-local-files-and-directories)
+
+## Architecture
+- [General architecture](https://github.com/SAP/credential-digger/wiki/Architecture)
+- [Available states](https://github.com/SAP/credential-digger/wiki/States)
+- [Available scanners](https://github.com/SAP/credential-digger/wiki/Scanners)
+- [Architecture and usage of the package's tests](https://github.com/SAP/credential-digger/wiki/Testing)
+- Machine Learning models:
+    - [General architecture](https://github.com/SAP/credential-digger/wiki/Machine-Learning-Models)
+    - [Template for the models](https://github.com/SAP/credential-digger/wiki/Template-for-ML-models)
+
