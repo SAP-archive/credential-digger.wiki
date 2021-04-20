@@ -4,13 +4,13 @@
 - [Preparation for the scanner's rules](https://github.com/SAP/credential-digger/wiki/Rules)
 
 ### User interfaces
-- Programmatically through the [Python library](https://github.com/SAP/credential-digger#python-library-usage)
+- [Python library](https://github.com/SAP/credential-digger#python-library-usage)
 - [CLI](https://github.com/SAP/credential-digger/wiki/CLI:--Command-Line-Interface)
 - Web UI through the [Docker installation](https://github.com/SAP/credential-digger#docker-container)
 
 ### Features
 - [Scan an online repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository)
-- [Scan a local repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository) (with the `--local` option)
+- [Scan a local repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository) (`--local` option)
 - [Scan all repositories belonging to a user](https://github.com/SAP/credential-digger/wiki/Scan-a-repository#scan-users-repositories)
 - [Scan local files and directories](https://github.com/SAP/credential-digger/wiki/Scan-local-files-and-directories)
 
