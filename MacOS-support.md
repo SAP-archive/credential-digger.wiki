@@ -17,7 +17,7 @@ Clone credential-digger project from GitHub. Change the version of hyperscan dep
 hyperscan==0.2.0
 ```
 
-Update [the function call responsible for the scan](https://github.com/SAP/credential-digger/blob/main/credentialdigger/scanners/git_scanner.py#L230) in order to work with bytes instead of strings, from
+Update [the function call responsible for the scan](https://github.com/SAP/credential-digger/blob/main/credentialdigger/scanners/git_scanner.py#L316) in order to work with bytes instead of strings, from
 
 ```
 self.stream.scan(row,
