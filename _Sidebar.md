@@ -14,7 +14,7 @@
 - [Scan all repositories belonging to a user](https://github.com/SAP/credential-digger/wiki/Scan-a-repository#scan-users-repositories)
 - [Scan local files and directories](https://github.com/SAP/credential-digger/wiki/Scan-local-files-and-directories)
 
-## Architecture
+### Architecture
 - [General architecture](https://github.com/SAP/credential-digger/wiki/Architecture)
 - [Available states](https://github.com/SAP/credential-digger/wiki/States)
 - [Available scanners](https://github.com/SAP/credential-digger/wiki/Scanners)
