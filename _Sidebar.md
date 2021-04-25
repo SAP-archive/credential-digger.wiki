@@ -19,7 +19,6 @@
 - [General architecture](https://github.com/SAP/credential-digger/wiki/Architecture)
 - [Available states](https://github.com/SAP/credential-digger/wiki/States)
 - [Available scanners](https://github.com/SAP/credential-digger/wiki/Scanners)
-- [Architecture and usage of the package's tests](https://github.com/SAP/credential-digger/wiki/Testing)
 - Machine Learning models:
     - [General architecture](https://github.com/SAP/credential-digger/wiki/Machine-Learning-Models)
     - [Template for the models](https://github.com/SAP/credential-digger/wiki/Template-for-ML-models)
