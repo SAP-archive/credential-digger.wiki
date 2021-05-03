@@ -15,6 +15,7 @@ The project supports several major scanning features accessible through three di
 - The package can be used **programmatically** through the [Python library](https://github.com/SAP/credential-digger#python-library-usage)
 - The **CLI** is available through the [pip installation](https://github.com/SAP/credential-digger#how-to-run) or [source installation](https://github.com/SAP/credential-digger#build-from-source)
 - The **web UI** can be accessed through the [Docker installation](https://github.com/SAP/credential-digger#docker-container) of Credential Digger
+   - [Setup Login System for the UI](https://github.com/SAP/credential-digger/wiki/Setup-UI-Login-System)
 
 ### Features
 - [Scan an online repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository)
