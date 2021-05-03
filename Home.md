@@ -8,6 +8,8 @@ The project supports several major scanning features accessible through three di
 - [MacOS support](https://github.com/SAP/credential-digger/wiki/MacOS-support)
 - Installation instructions can be found in the [Readme](https://github.com/SAP/credential-digger)
 - [Preparation for the regex scanner's rules](https://github.com/SAP/credential-digger/wiki/Rules)
+- [Deploy over HTTPS (Optional)](https://github.com/SAP/credential-digger/wiki/HTTPS-Support)
+
 
 ### User interfaces
 - The package can be used **programmatically** through the [Python library](https://github.com/SAP/credential-digger#python-library-usage)
