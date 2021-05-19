@@ -8,6 +8,7 @@ All the commands support both sqlite and postgres databases. In order to use sql
 - [Scan a repository](#scan-a-repository)
 - [Scan a user](#scan-a-user)
 - [Scan wiki page](#scan-wiki-page)
+- [Scan local files and directories](#scan-local-files-and-directories)
 
 
 
