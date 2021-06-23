@@ -23,6 +23,7 @@ The project supports several major scanning features accessible through three di
 - [Scan all repositories belonging to a user](https://github.com/SAP/credential-digger/wiki/Scan-a-repository#scan-users-repositories)
 - [Scan GitHub wikis](https://github.com/SAP/credential-digger/wiki/Scan-wiki-pages)
 - [Scan local files and directories](https://github.com/SAP/credential-digger/wiki/Scan-local-files-and-directories)
+- [Similarity Model](https://github.com/SAP/credential-digger/wiki/Similarity-Model)
 
 ## Architecture
 The following pages detail the architecture of the software.
