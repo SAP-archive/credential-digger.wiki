@@ -6,6 +6,7 @@ All the commands support both sqlite and postgres databases. In order to use sql
 - [Download models](#download-models)
 - [Add rules](#add-rules)
 - [Scan a repository](#scan-a-repository)
+- [Scan the snapshot of a repository](#scan-a-repository-snapshot)
 - [Scan a user](#scan-a-user)
 - [Scan wiki page](#scan-wiki-page)
 - [Scan local files and directories](#scan-local-files-and-directories)
@@ -153,6 +154,26 @@ public class credentialdigger{
 ```
 
 
+## Scan a repository snapshot
+
+Scan the snapshot of a repository, i.e., scan the repository at a given commit id, or at the last commit id of a given branch. The arguments are the same as in `scan` , plus the following:
+
+```bash
+  --snapshot              <Required> The name of the branch, or the commit id
+```
+
+Sqlite:
+
+```bash
+python -m credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name --sqlite /path/to/mydata.db --models PathModel SnippetModel
+```
+
+Postgres:
+
+```bash
+export POSTGRES_USER=...  # either export variables or use --dotenv
+python -m credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name [--dotenv /path/to/my/.env] --models PathModel SnippetModel
+```
 
 ## Scan a user
 
