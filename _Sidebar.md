@@ -13,6 +13,7 @@
 ### Features
 - [Scan an online repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository)
 - [Scan a local repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository) (`--local` option)
+- [Scan the snapshot of a repository](https://github.com/SAP/credential-digger/wiki/Scan-the-snapshot-of-a-repository)
 - [Scan all repositories belonging to a user](https://github.com/SAP/credential-digger/wiki/Scan-a-repository#scan-users-repositories)
 - [Scan GitHub wikis](https://github.com/SAP/credential-digger/wiki/Scan-wiki-pages)
 - [Scan local files and directories](https://github.com/SAP/credential-digger/wiki/Scan-local-files-and-directories)
