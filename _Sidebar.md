@@ -1,5 +1,4 @@
 ### Setup
-- [MacOS support](https://github.com/SAP/credential-digger/wiki/MacOS-support)
 - Installation instructions: [Readme](https://github.com/SAP/credential-digger)
 - [Preparation for the scanner's rules](https://github.com/SAP/credential-digger/wiki/Rules)
 - [Deploy over HTTPS (Optional)](https://github.com/SAP/credential-digger/wiki/HTTPS-Support)
