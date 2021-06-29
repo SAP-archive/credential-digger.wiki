@@ -56,10 +56,35 @@
    Refer to [[States|States]] for the states supported by the system.
 
 
+# Scan the snapshot of a repository
+
+Credentialdigger also provides a method to scan the whole repository at a given point in time, i.e., either at a specific commit id or at the last commit of a specific branch.
+
+After instantiating the client, this scan can be run as follows:
+
+```python
+   new_discoveries = c.scan_snapshot(repo_url=REPO_URL,
+                                     branch_or_commit=BRANCH_OR_COMMIT,
+                                     category=CATEGORY,
+                                     models=MODELS,
+                                     exclude=EXCLUDE_RULES,
+                                     force=FORCE,
+                                     generate_snippet_extractor=GENERATOR,
+                                     debug=DEBUG,
+                                     max_depth=MAX_DEPTH,
+                                     ignore_list=IGNORE_LIST)
+```
+
+## Arguments
+- CATEGORY, MODELS, EXCLUDE_RULES, GENERATOR, and DEBUG work same as in `scan` method.
+- BRANCH_OR_COMMIT: the branch name or the commit id where the whole repository will be scanned.
+- MAX_DEPTH: The maximum depth to which traverse the subdirectories tree. A negative value will not affect the scan. The default value is `-1`.
+- IGNORE_LIST: A list of paths to ignore during the scan.
+
+
 # Scan user's repositories
 
 Credentialdigger also provides a method to scan all the repositories belonging to a user.
-The default scanner used for this process is the git scanner.
 
 After instantiating the client, this scan can be run as follows:
 
