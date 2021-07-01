@@ -1,4 +1,4 @@
-Testing has been introduced for the `GitScanner`, `FileScanner`, `Client`, `PgClient`, and `SqliteClient`. 
+Testing has been introduced for the `GitScanner`, `FileScanner`, `GitFileScanner`, `Client`, `PgClient`, and `SqliteClient`. 
 
 All the tests are contained in the `tests/` directory, with the different types of tests in the relative folder.
 
