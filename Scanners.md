@@ -18,3 +18,7 @@ Each diff is scanned with a set of regexes (defined by the user) using Hyperscan
 The file scanner analyzes the current content of a file or directory, regardless of it being related to a git repository or not.
 
 It opens each file in the directory and all subdirectories, scanning each file for credentials. It only considers text files, ignoring binary files. An ignore list of files and directories can also be provided, and wildcards are supported as well. Moreover, a maximum level of depth relative to the root directory can be specified. The scanner will not navigate further into the subfolders tree.
+
+## GitFileScanner
+
+TODO
