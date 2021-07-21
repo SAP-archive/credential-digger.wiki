@@ -29,6 +29,7 @@
                             force=FORCE,
                             local_repo=LOCAL_REPO,
                             generate_snippet_extractor=GENERATOR,
+                            similarity=SIMILARITY,
                             debug=DEBUG)
    ```
 
@@ -40,6 +41,7 @@
    - FORCE: True if we want to force the complete scan of a repository. Indeed, in case the repository has already been scanned, we would consider only the new commits
    - LOCAL_REPO: if True, get the repository from a local directory instead of the web
    - GENERATOR: True if we want to generate an adapted extractor for the snippet model. This only works if the `SnippetModel` is in MODELS, and if there are still discoveries to classify when the time for the `SnippetModel` comes
+   - SIMILARITY: if True, build the embedding model, compute and store embeddings of all discoveries, and allow for automatic update of similar discoveries
    - DEBUG: True if we want visual feedbacks (progress bars) when the scan is in progress, False otherwise (the default choice)
 
 ## Output
@@ -70,13 +72,14 @@ After instantiating the client, this scan can be run as follows:
                                      exclude=EXCLUDE_RULES,
                                      force=FORCE,
                                      generate_snippet_extractor=GENERATOR,
+                                     similarity=SIMILARITY,
                                      debug=DEBUG,
                                      max_depth=MAX_DEPTH,
                                      ignore_list=IGNORE_LIST)
 ```
 
 ## Arguments
-- CATEGORY, MODELS, EXCLUDE_RULES, GENERATOR, and DEBUG work same as in `scan` method.
+- CATEGORY, MODELS, EXCLUDE_RULES, GENERATOR, SIMILARITY, and DEBUG work same as in `scan` method.
 - BRANCH_OR_COMMIT: the branch name or the commit id where the whole repository will be scanned.
 - MAX_DEPTH: The maximum depth to which traverse the subdirectories tree. A negative value will not affect the scan. The default value is `-1`.
 - IGNORE_LIST: A list of paths to ignore during the scan.
@@ -94,12 +97,13 @@ new_repos_discoveries = c.scan_user(username=GITHUB_USERNAME,
                                     models=MODELS,
                                     exclude=EXCLUDE_RULES,
                                     generate_snippet_extractor=GENERATOR,
+                                    similarity=SIMILARITY,
                                     debug=DEBUG,
                                     forks=FORKS)
 ```
 
 ## Arguments
-- CATEGORY, MODELS, EXCLUDE_RULES, GENERATOR, and DEBUG work same as in `scan` method.
+- CATEGORY, MODELS, EXCLUDE_RULES, GENERATOR, SIMILARITY, and DEBUG work same as in `scan` method.
 - USERNAME: the username as appearing on GitHub. All the repositories in this account will be considered for the scan
 - FORKS: True if we want to scan also forked repositories, False otherwise (the default choice)
 
