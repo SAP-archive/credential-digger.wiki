@@ -98,6 +98,9 @@ The scan command allows to scan a git repo directly via the command line. It can
                         SnippetModel. The extractor is generated using the
                         ExtractorGenerator. If `False`, use the pre-trained
                         extractor model
+  --similarity          Build and use the similarity model to compute
+                        embeddings and allow for automatic update of similar
+                        snippets
 ```
 
 Sqlite:
