@@ -20,7 +20,6 @@ Credential Digger now offers the possibility to scan files and directories from 
    new_discoveries = c.scan_path(scan_path=REPO_PATH,
                                  category=CATEGORY,
                                  models=MODELS,
-                                 exclude=EXCLUDE_RULES,
                                  force=FORCE,
                                  debug=DEBUG,
                                  generate_snippet_extractor=GENERATOR,
@@ -33,7 +32,6 @@ Credential Digger now offers the possibility to scan files and directories from 
 - scan_path: the path of the directory or file to scan
 - category: if specified, scan the repo using all the rules of this category, otherwise use all the rules in the db
 - models: a list of models for the ML false positives detection
-- exclude: a list of rules to exclude
 - force: force a complete re-scan of the repository, in case it has already been scanned previously
 - debug: flag used to decide whether to visualize the progressbars during the scan (e.g., during the insertion of the detections in the db)
 - generate_snippet_extractor: generate the extractor model to be used in the SnippetModel. The extractor is generated using the ExtractorGenerator. If `False`, use the pre-trained extractor model
