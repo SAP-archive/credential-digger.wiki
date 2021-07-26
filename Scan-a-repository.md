@@ -25,7 +25,6 @@
    new_discoveries = c.scan(repo_url=REPO_URL,
                             category=CATEGORY,
                             models=MODELS,
-                            exclude=EXCLUDE_RULES,
                             force=FORCE,
                             local_repo=LOCAL_REPO,
                             generate_snippet_extractor=GENERATOR,
@@ -37,7 +36,6 @@
    - REPO_URL: the url of the repo we want to scan.
    - CATEGORY: the category of rules to be used for the scan. If no category is selected, the scanner uses all the rules that are actually stored in the database
    - MODELS: A list of models that we want to apply to auto-classify false positives (the models are applied in cascade, sequentially). If no models are specified, then do not use any. Refer to [[Models page|Machine Learning Models]] to know more on models
-   - EXCLUDE_RULES: A list of ids of rules that we do not want to use. For instance, if we want to use all the *keywords* rules except the one with id=5, then we set CATEGORY equal to *keywords* and EXCLUDE_RULES equal to *[5]*. If this argument is not set, then use all the rules as explained in CATEGORY
    - FORCE: True if we want to force the complete scan of a repository. Indeed, in case the repository has already been scanned, we would consider only the new commits
    - LOCAL_REPO: if True, get the repository from a local directory instead of the web
    - GENERATOR: True if we want to generate an adapted extractor for the snippet model. This only works if the `SnippetModel` is in MODELS, and if there are still discoveries to classify when the time for the `SnippetModel` comes
@@ -69,7 +67,6 @@ After instantiating the client, this scan can be run as follows:
                                      branch_or_commit=BRANCH_OR_COMMIT,
                                      category=CATEGORY,
                                      models=MODELS,
-                                     exclude=EXCLUDE_RULES,
                                      force=FORCE,
                                      generate_snippet_extractor=GENERATOR,
                                      similarity=SIMILARITY,
@@ -79,7 +76,7 @@ After instantiating the client, this scan can be run as follows:
 ```
 
 ## Arguments
-- CATEGORY, MODELS, EXCLUDE_RULES, GENERATOR, SIMILARITY, and DEBUG work same as in `scan` method.
+- CATEGORY, MODELS, GENERATOR, SIMILARITY, and DEBUG work same as in `scan` method.
 - BRANCH_OR_COMMIT: the branch name or the commit id where the whole repository will be scanned.
 - MAX_DEPTH: The maximum depth to which traverse the subdirectories tree. A negative value will not affect the scan. The default value is `-1`.
 - IGNORE_LIST: A list of paths to ignore during the scan.
@@ -95,7 +92,6 @@ After instantiating the client, this scan can be run as follows:
 new_repos_discoveries = c.scan_user(username=GITHUB_USERNAME,
                                     category=CATEGORY,
                                     models=MODELS,
-                                    exclude=EXCLUDE_RULES,
                                     generate_snippet_extractor=GENERATOR,
                                     similarity=SIMILARITY,
                                     debug=DEBUG,
@@ -103,7 +99,7 @@ new_repos_discoveries = c.scan_user(username=GITHUB_USERNAME,
 ```
 
 ## Arguments
-- CATEGORY, MODELS, EXCLUDE_RULES, GENERATOR, SIMILARITY, and DEBUG work same as in `scan` method.
+- CATEGORY, MODELS, GENERATOR, SIMILARITY, and DEBUG work same as in `scan` method.
 - USERNAME: the username as appearing on GitHub. All the repositories in this account will be considered for the scan
 - FORKS: True if we want to scan also forked repositories, False otherwise (the default choice)
 
