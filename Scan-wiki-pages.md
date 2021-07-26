@@ -25,7 +25,6 @@
    new_discoveries = c.scan_wiki(repo_url=REPO_URL,
                                  category=CATEGORY,
                                  models=MODELS,
-                                 exclude=EXCLUDE_RULES,
                                  debug=DEBUG)
    ```
    Wiki pages are scanned in the same way that repositories are (refer to [[Scan a repository|Scan a repository]]).
