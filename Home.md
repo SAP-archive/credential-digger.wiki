@@ -8,7 +8,7 @@ The project supports several major scanning features accessible through three di
 - Installation instructions can be found in the [Readme](https://github.com/SAP/credential-digger)
 - [Preparation for the regex scanner's rules](https://github.com/SAP/credential-digger/wiki/Rules)
 - [Deploy over HTTPS (Optional)](https://github.com/SAP/credential-digger/wiki/HTTPS-Support)
-
+- [How to update Credential Digger](https://github.com/SAP/credential-digger/wiki/How-to-update-Credential-Digger)
 
 ### User interfaces
 - The package can be used **programmatically** through the [Python library](https://github.com/SAP/credential-digger#python-library-usage)
@@ -23,7 +23,6 @@ The project supports several major scanning features accessible through three di
 - [Scan all repositories belonging to a user](https://github.com/SAP/credential-digger/wiki/Scan-a-repository#scan-users-repositories)
 - [Scan GitHub wikis](https://github.com/SAP/credential-digger/wiki/Scan-wiki-pages)
 - [Scan local files and directories](https://github.com/SAP/credential-digger/wiki/Scan-local-files-and-directories)
-- [Similarity Model](https://github.com/SAP/credential-digger/wiki/Similarity-Model)
 
 ## Architecture
 The following pages detail the architecture of the software.
