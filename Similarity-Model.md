@@ -4,7 +4,7 @@ On the other hand, no matter how robust a classifier is, instances of misclassif
 The task of manually labeling snippets can thus never be completely erased.<br>
 But oftentimes, those misclassified snippets share similarities between each other.<br>
 Upon manually updating a snippet to a new state, e.g., from *'leak'* to *'false_positive'*, being able to automatically detect similar snippets in the repository and update them accordingly can save the user a lot of time.<br>
-This is precisely the purpose of the similarity model.<br>
+This is precisely the purpose of the **similarity model**.<br>
 Do not ever bother performing the same update on similar snippets anymore: this can now be done with a single click, using the similarity model!
 
 ## How are snippet embeddings computed?
