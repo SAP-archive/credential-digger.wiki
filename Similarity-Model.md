@@ -12,7 +12,7 @@ Each snippet is fed to a preprocessing layer that tokenizes its input, i.e., spl
 These ids are fed to a pretrained encoder, the Small BERT model, that computes a 128-element embedding - i.e., vector - for each corresponding token.<br>
 To obtain a single, condensed, 128-element embedding for a whole snippet, the mean over its tokens' embeddings is computed.<br>
 
-## Computing the similarity between snippets
+## Computing similarity between snippets
 The BERT model assigns similar embeddings to tokens that share semantic similarity and are usually found in similar contexts.<br>
 It is therefore easy to see that similar snippets - i.e., snippets that contain similar tokens - will have similar embeddings.<br>
 The degree of similarity between two embeddings is captured by the cosine similarity, which values range from 0 to 1 - the higher the value the more similar the embeddings.<br>
