@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS embeddings (
     PRIMARY KEY (id)
 );
 ```
-If using Postgres, connect to your database (e.g. by typing 'psql -h <hostname> -p <port> -U <username> -d <database>' in a terminal) and create a new table by running the following query:
+If using Postgres, connect to your database (e.g. by typing ```psql -h <hostname> -p <port> -U <username> -d <database>``` in a terminal) and create a new table by running the following query:
 ```
 CREATE TABLE embeddings (
   id INTEGER REFERENCES discoveries,
