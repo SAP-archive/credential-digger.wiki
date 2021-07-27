@@ -27,7 +27,7 @@ For each discovery in the repository, if their similarity to the target discover
 
 ## Upgrading from v3 to v4
 
-If using Docker you will need to run a shell inside the container by entering ```docker exec -it <container-id> /bin/bash```<br>
+If using Sqlite and Docker you will need to run a shell inside the container by entering ```docker exec -it <container-id> /bin/bash```<br>
 Then type 'sqlite3 <db_name.db>' to connect to the database, and create a new table by running the following query:
 ```
 CREATE TABLE IF NOT EXISTS embeddings (
