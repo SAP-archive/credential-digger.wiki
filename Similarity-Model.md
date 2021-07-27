@@ -23,7 +23,7 @@ With the similarity model enabled, each time a scan is performed two additional 
 * Embeddings are added to the database in the embeddings table, along with their corresponding snippets, discovery ids and the repository url.
 
 When a discovery's state is updated e.g. from 'leak' to 'FP', by clicking the 'Mark as' button in the UI and leaving the 'Update similar discoveries' checkbox checked, the similarity between this target discovery and each discovery not already in the target state will be computed, using the cosine similarity measure.<br>
-For each discovery in the repo, if their similarity to the target discovery is above a certain threshold, their state will be updated to the target state; otherwise their state is left unchanged.
+For each discovery in the repository, if their similarity to the target discovery is above a certain threshold, their state will be updated to the target state; otherwise their state is left unchanged.
 
 ## Upgrading from v3 to v4
 
