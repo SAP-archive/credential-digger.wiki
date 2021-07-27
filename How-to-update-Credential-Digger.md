@@ -6,6 +6,9 @@ pip install --upgrade credentialdigger
 ```
 In case you have installed Credential Digger in a virtual environment, remember to activate it before launching the upgrade command.
 
+If you want to build the project from scratch, you can follow the normal steps described in the README.
+
+Please note that in case of major upgrade of the project, some database definitions may have changed. So, you may need to refer to the following [Major upgrades of the library](#major-upgrades-of-the-library) section.
 
 ## Update Docker container
 
@@ -52,4 +55,32 @@ docker-compose -f docker-compose.postgres.yml up --build credential_digger
 
 ## Major upgrades of the library
 
-TODO
+Most skilled developers may want to run a smooth upgrade of a major version without breaking their code changes without losing data.
+In this case, refer to the version upgrade you are to run in the following subsections.
+
+### Upgrading Credential Digger from v3.x to v4.x
+
+With this major upgrade we need to add one table (i.e., `embeddings`) in the database.
+
+If using Sqlite and Docker you will need to run a shell inside the container by entering ```docker exec -it <container-id> /bin/bash``` in a terminal<br>
+Then type `sqlite3 <db_name.db>` to connect to the database, and create a new table by running the following query:
+```
+CREATE TABLE IF NOT EXISTS embeddings (
+    id INTEGER REFERENCES discoveries,
+    snippet TEXT,
+    embedding TEXT,
+    repo_url TEXT REFERENCES repos,
+    PRIMARY KEY (id)
+);
+```
+If using Postgres, connect to your database (e.g., by typing ```psql -h <hostname> -p <port> -U <username> -d <database>``` in a terminal - insert credentials stored in .env file) and create a new table by running the following query:
+```
+CREATE TABLE embeddings (
+    id INTEGER REFERENCES discoveries,
+    embedding TEXT,
+    snippet TEXT,
+    repo_url TEXT REFERENCES repos,
+    PRIMARY KEY (id)
+);
+```
+Embeddings for discoveries of previously completed scans will be automatically added when updates of similar snippets are triggered in the corresponding repositories.
