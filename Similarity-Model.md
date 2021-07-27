@@ -41,11 +41,11 @@ CREATE TABLE IF NOT EXISTS embeddings (
 If using Postgres, connect to your database (e.g. by typing ```psql -h <hostname> -p <port> -U <username> -d <database>``` in a terminal) and create a new table by running the following query:
 ```
 CREATE TABLE embeddings (
-  id INTEGER REFERENCES discoveries,
-  embedding TEXT,
-  snippet TEXT,
-  repo_url TEXT REFERENCES repos,
-  PRIMARY KEY (id)
+    id INTEGER REFERENCES discoveries,
+    embedding TEXT,
+    snippet TEXT,
+    repo_url TEXT REFERENCES repos,
+    PRIMARY KEY (id)
 );
 ```
 Embeddings for discoveries of previously completed scans will be automatically added for a given repository when an update of similar snippets is triggered in the repository.
