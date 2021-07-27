@@ -25,10 +25,10 @@ With the similarity model enabled, each time a scan is performed two additional 
 When a discovery's state is updated e.g., from *'leak'* to *'false_positive'*, by clicking the "Mark as" button in the UI and leaving the "Update similar discoveries" checkbox checked, the similarity between this target discovery and each discovery not already in the target state is computed, using the cosine similarity measure.<br>
 For each discovery in the repository, if their similarity to the target discovery is above a certain threshold, their state will be updated to the target state; otherwise their state is left unchanged.
 
-## Upgrading from v3 to v4
+## Upgrading Credential Digger from v3.x to v4.x
 
 If using Sqlite and Docker you will need to run a shell inside the container by entering ```docker exec -it <container-id> /bin/bash```<br>
-Then type 'sqlite3 <db_name.db>' to connect to the database, and create a new table by running the following query:
+Then type `sqlite3 <db_name.db>` to connect to the database, and create a new table by running the following query:
 ```
 CREATE TABLE IF NOT EXISTS embeddings (
     id INTEGER REFERENCES discoveries,
