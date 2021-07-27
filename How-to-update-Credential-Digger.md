@@ -38,6 +38,8 @@ In case you want to restore the old database, you can copy it in the new contain
 docker cp ./data.db credential_digger_sqlite:/credential-digger-ui/.
 ```
 
+Please note that in case of major upgrade of the project, some database definitions may have changed. So, you may need to refer to the following [Major upgrades of the library](#major-upgrades-of-the-library) section.
+
 ### Two containers: UI and postgres
 In case the Docker setup is based on postgres, then you will have 2 different containers running: the former for the UI (i.e., the backend), the latter for the database (postgres).
 Thus, with this configuration, we need to recreate only the container running the UI.
@@ -52,6 +54,9 @@ docker image rm credential-digger_credential_digger
 # Recreate and restart
 docker-compose -f docker-compose.postgres.yml up --build credential_digger
 ```
+
+Again, please note that in case of major upgrade of the project, some database definitions may have changed. So, you may need to refer to the following [Major upgrades of the library](#major-upgrades-of-the-library) section.
+
 
 ## Major upgrades of the library
 
@@ -73,6 +78,7 @@ CREATE TABLE IF NOT EXISTS embeddings (
     PRIMARY KEY (id)
 );
 ```
+
 If using Postgres, connect to your database (e.g., by typing ```psql -h <hostname> -p <port> -U <username> -d <database>``` in a terminal - insert credentials stored in .env file) and create a new table by running the following query:
 ```
 CREATE TABLE embeddings (
