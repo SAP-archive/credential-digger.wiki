@@ -48,4 +48,4 @@ CREATE TABLE embeddings (
     PRIMARY KEY (id)
 );
 ```
-Embeddings for discoveries of previously completed scans will be automatically added for a given repository when an update of similar snippets is triggered in the repository.
+Embeddings for discoveries of previously completed scans will be automatically added when updates of similar snippets are triggered in the corresponding repositories.
