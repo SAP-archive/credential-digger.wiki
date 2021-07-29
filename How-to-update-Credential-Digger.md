@@ -60,7 +60,7 @@ Again, please note that in case of major upgrade of the project, some database d
 
 ## Major upgrades of the library
 
-Most skilled developers may want to run a smooth upgrade of a major version without breaking their code changes without losing data.
+Most skilled developers may want to run a smooth upgrade of a major version without breaking their code and without losing data.
 In this case, refer to the version upgrade you are to run in the following subsections.
 
 ### Upgrading Credential Digger from v3.x to v4.x
@@ -89,4 +89,4 @@ CREATE TABLE embeddings (
     PRIMARY KEY (id)
 );
 ```
-Embeddings for discoveries of previously completed scans will be automatically added when updates of similar snippets are triggered in the corresponding repositories.
+Embeddings for discoveries of previously completed scans will automatically be added when updates of similar snippets are triggered in the corresponding repositories.
