@@ -15,7 +15,7 @@ To obtain a single, condensed, 128-element embedding for a whole snippet, the me
 ## Computing similarity between snippets
 The BERT model assigns similar embeddings to tokens that share semantic similarity and are usually found in similar contexts.<br>
 It is therefore easy to see that similar snippets - i.e., snippets that contain similar tokens - will have similar embeddings.<br>
-The degree of similarity between two embeddings is captured by the cosine similarity, which values range from 0 to 1 - the higher the value the more similar the embeddings.<br>
+The degree of similarity between two embeddings is captured by the cosine similarity, whose values range from 0 to 1 - the higher the value the more similar the embeddings.<br>
 
 ## Scanning with similarity enabled
 With the similarity model enabled, each time a scan is performed two additional steps take place:<br>
