@@ -222,6 +222,16 @@ python -m credentialdigger scan_wiki https://github.com/user/repo [--dotenv /pat
 
 The 'scan_path' module can be used to scan a local directory or file on the fly from the terminal.
 
+### Basic scan
+
 ```bash
-python -m credentialdigger scan_path path/to/scan --max_depth 10 --exclude tests/*
+python -m credentialdigger scan_path path/to/scan
 ```
+
+### Scan with --max_depth argument enabled
+
+```bash
+python -m credentialdigger scan_path path/to/scan --max_depth 10
+```
+
+A scan can be made with the **--max_depth** argument enabled. Maximum depth describes the maximum number of subdirectories to be scanned. If it is set to -1 or not specified, all subdirectories will be scanned.
