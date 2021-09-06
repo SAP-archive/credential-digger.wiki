@@ -28,7 +28,7 @@ docker stop credential_digger_sqlite
 # Remove container
 docker rm credential_digger_sqlite  
 # Remove image
-docker image rm credential-digger_credential_digger
+docker image rm credential-digger_sqlite
 # Recreate and restart
 docker-compose up --build 
 ```
@@ -50,7 +50,7 @@ docker stop credential_digger_backend
 # Remove container
 docker rm credential_digger_backend
 # Remove image
-docker image rm credential-digger_credential_digger
+docker image rm credential-digger_pg
 # Recreate and restart
 docker-compose -f docker-compose.postgres.yml up --build credential_digger
 ```
