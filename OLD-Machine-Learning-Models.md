@@ -6,7 +6,7 @@ Models need an implementation (in `credentialdigger/models` folder) and binaries
 
 **THE CONTENT IN THIS SECTION IS VALID UNTIL v4.4, WHERE THESE MACHINE LEARNING MODELS WERE UPDATED IN FAVOUR OF MORE PRECISE ONES.**
 
-## Model implementation
+## Model implementation [DEPRECATED IN v4.4]
 
 Every model needs its implementation class. This class must extend [`BaseModel`](https://github.com/SAP/credential-digger/blob/main/credentialdigger/models/base_model.py).
 Moreover, every model implementation needs a classifier that will be used by the class to classify the discoveries as false positive.
@@ -18,11 +18,11 @@ Please note that the models work with `fasttext`.
 In the [keras-models](https://github.com/SAP/credential-digger/tree/keras_models) branch we supported also Keras.
 Yet, this branch has not been actively maintained after `v1.0.3`.
 
-### Structure
+### Structure [DEPRECATED IN v4.4]
 
 Every model class implementation must appear in its own directory (e.g., `credentialdigger/models/path_model`). The class name must then be imported in [`credentialdigger/models/__init__.py`](https://github.com/SAP/credential-digger/blob/main/credentialdigger/models/__init__.py), such that the model can be dynamically loaded by the `ModelManager` during the scan of a repository.
 
-### Step-by-step
+### Step-by-step [DEPRECATED IN v4.4]
 
 - Dedicate a new folder to the model, located in `credentialdigger/models` (e.g., `credentialdigger/models/path_model` for the `PathModel`)
   - The class files (i.e., the implementation) should appear in this folder
@@ -34,7 +34,7 @@ Every model class implementation must appear in its own directory (e.g., `creden
 Refer to [`credentialdigger/models/path_model/path_model.py`](https://github.com/SAP/credential-digger/blob/main/credentialdigger/models/path_model/path_model.py) for an example.
 
 
-## Model binaries
+## Model binaries [DEPRECATED IN v4.4]
 
 The binaries for a model must be included in their own folder. This folder must be copied (or linked) in `credentialdigger/models_data`. All the folders with binaries have the following structure.
 
@@ -48,7 +48,7 @@ models_data
       `- classifier.bin
 ```
 
-## How to download the binaries of a model
+## How to download the binaries of a model [DEPRECATED IN v4.4]
 
 After installing `credentialdigger`, export the path of a model in an environment variable run (__not from the installation directory__) the download.
 - Publish the binary data files on some web server
@@ -86,7 +86,7 @@ The path is first processed in order to extract all the words contained in the p
 
 A pre-trained Path Model is available [here](https://github.com/SAP/credential-digger/releases/download/PM-v1.0.1/path_model-1.0.1.tar.gz).
 
-## Snippet Model
+## Snippet Model [DEPRECATED IN v4.4]
 
 <img src="https://raw.githubusercontent.com/SAP/credential-digger/main/github_assets/snippet_model.png" width="500" />
 
@@ -103,7 +103,7 @@ The base snippet model binaries include both a pre-trained extractor and a pre-t
 
 A pre-trained Snippet Model is available [here](https://github.com/SAP/credential-digger/releases/download/SM-v1.0.0/snippet_model-1.0.0.tar.gz).
 
-## Snippet Extractor Model Generator
+## Snippet Extractor Model Generator [DEPRECATED IN v4.4]
 
 The snippet model extractor generator can be used to improve the precision of the pre-trained snippet model. 
 Indeed, in the standard snippet model process, a key pair is extracted from the snippet, and it is then classified. Both the extraction phase and the classification phase need their own machine learning model. The standard snippet model offers pre-trained binaries for these two models.
