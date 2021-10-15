@@ -72,11 +72,11 @@ Every model needs an implementation class.
 # Supported Models
 
 The tool supports the following models.
-- [Path Model](#path-model)
+- [Path Model](#path-model-[DEPRECATED-IN-v4.4])
 - [Snippet Model](#snippet-model)
 - [Snippet Extractor Model Generator](#snippet-extractor-model-generator)
 
-## Path Model
+## Path Model [DEPRECATED IN v4.4]
 
 <img src="https://raw.githubusercontent.com/SAP/credential-digger/main/github_assets/path_model.png" width="500" />
 
