@@ -1,11 +1,12 @@
 Since regex scanners are prone to produce a lot of false positive discoveries, machine learning models can be used to reduce the number of discoveries to be manually analysed. In particular, models automatically classify discoveries as `false_positive` (i.e., spam).
 
-The models need an implementation (in `credentialdigger/models` folder). Possible binaries are automatically downloaded on-the-fly.
+The models need an implementation (in `credentialdigger/models` folder). Possible binaries are automatically downloaded on-the-fly, i.e., **starting from Credential Digger v4.4 there's no need to download the binaries of the models anymore** 🎉.
 
 ## Supported Models
 
 - [Path Model](#Path-Model)
 - [Password Model](#Password-Model)
+- [Similarity Model](#Similarity-Model)
 
 > If you want to propose a new model to reduce false positive discoveries, please [contact us](https://github.com/SAP/credential-digger/blob/main/setup.py#L19) (or open an issue in the project)
 
@@ -19,4 +20,9 @@ Up to v4.3 we used a ML approach based on `fasttext`, but we shifted to regular 
 
 ### Password Model
 
-TODO
+The approach of the OLD Snippet Model was revolutionized in v4.4 in favour of a more efficient strategy. Indeed, `fasttext` and the double-model strategy (i.e., Snippet Extractor and Snippet Classifier) has been deprecated and replaced by a unique, [open source](https://huggingface.co/SAPOSS/password-model), *Password Model*.
+
+The new Password Model is based on NLP and provides a higher precision compared to the old Snippet Model, but **it only works with passwords** and it's slower. 
+
+
+### Similarity Model
