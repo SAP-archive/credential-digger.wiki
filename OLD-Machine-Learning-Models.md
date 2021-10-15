@@ -2,9 +2,9 @@ Since regex scanners are prone to produce a lot of false positive discoveries,
 machine learning models can be used to reduce the number of discoveries to be manually analysed.
 In particular, models automatically classify discoveries as `false_positive`.
 
-**THE CONTENT IN THIS SECTION IS VALID UNTIL v4.4, WHERE THESE MACHINE LEARNING MODELS WERE UPDATED IN FAVOUR OF MORE PRECISE ONES.**
-
 Models need an implementation (in `credentialdigger/models` folder) and binaries (in `credentialdigger/models_data` folder).
+
+**THE CONTENT IN THIS SECTION IS VALID UNTIL v4.4, WHERE THESE MACHINE LEARNING MODELS WERE UPDATED IN FAVOUR OF MORE PRECISE ONES.**
 
 ## Model implementation
 
