@@ -7,6 +7,8 @@ The models need an implementation (in `credentialdigger/models` folder). Possibl
 - [Path Model](#Path-Model)
 - [Password Model](#Password-Model)
 
+> If you want to propose a new model to reduce false positive discoveries, please [contact us](https://github.com/SAP/credential-digger/blob/main/setup.py#L19) (or open an issue in the project)
+
 ### Path Model
 
 The Path Model empowers regular expressions to match typical files that contain fake credentials.
