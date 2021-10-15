@@ -1,3 +1,5 @@
+**THE CONTENT IN THIS SECTION IS VALID UNTIL v4.4, WHERE THESE MACHINE LEARNING MODELS WERE UPDATED IN FAVOUR OF MORE PRECISE ONES.**
+
 The model management has been inspired by [spaCy models](https://github.com/explosion/spacy-models)
 
 ## Structure
