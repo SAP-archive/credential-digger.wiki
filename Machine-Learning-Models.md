@@ -13,6 +13,8 @@ The Path Model empowers regular expressions to match typical files that contain 
 
 After a pre-processing phase, the file path of a discovery is matched with a regular expression to guess whether the credentials contained in it will be real ones or not. Indeed, according to our observations, documentation (e.g., README and `.md` files in general), tutorials, tests, virtual environments and dependencies pushed to the repository (e.g., `node_modules`), don't contain real secrets used in production.
 
+Up to v4.3 we used a ML approach based on `fasttext`, but we shifted to regular expressions in v4.4 since it proved to be more performing without loss of precision. Please visit [the OLD machine learning models page](#OLD-Machine-Learning-Models) for further information regarding the old Path Model.
+
 ### Password Model
 
 TODO
