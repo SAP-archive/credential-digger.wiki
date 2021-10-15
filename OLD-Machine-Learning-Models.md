@@ -69,10 +69,10 @@ Every model needs an implementation class.
 
 ---
 
-# Supported Models
+# Supported Models [DEPRECATED IN v4.4]
 
 The tool supports the following models.
-- [Path Model](#path-model-[DEPRECATED-IN-v4.4])
+- [Path Model](#path-model)
 - [Snippet Model](#snippet-model)
 - [Snippet Extractor Model Generator](#snippet-extractor-model-generator)
 
