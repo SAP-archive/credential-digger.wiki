@@ -26,3 +26,5 @@ The new Password Model is based on NLP and provides a higher precision compared 
 
 
 ### Similarity Model
+
+The similarity feature can be enabled before running a scan in order to reduce the manual workload of assessing the discoveries. Indeed, if this feature is enabled, similarity scores are computed among the snippets of a repo after a scan. This way, every time the user changes the state of a discovery using the UI (e.g., marking a snippet as a *False Positive*), or calling the `update_similar_snippets` method in the library, all the discoveries with similar snippets will be classified accordingly.
