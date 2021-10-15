@@ -58,7 +58,7 @@
 
 # Scan the snapshot of a repository
 
-Credentialdigger also provides a method to scan the whole repository at a given point in time, i.e., either at a specific commit id or at the last commit of a specific branch. A subsequent scan_snapshot on the same repository (but at a different commit id, obviously), will only take into consideration the diff between the new snapshot and the previously scanned once (unless the `force` parameter is set to `True`).
+Credentialdigger also provides a method to scan the whole repository at a given point in time, i.e., either at a specific commit id or at the last commit of a specific branch. A subsequent scan_snapshot on the same repository (but at a different commit id, obviously), will only take into consideration the diff between the new snapshot and the previously scanned once (unless the `force` parameter is set to `True`). Moreover, when scanning a snapshot, the timestamp for the `last_scan` of the repo is set to the timestamp of the commit id of the chosen snapshot instead of the date of the scan. This way, users can have a (more useful) indication on the coverage of a repo.
 
 After instantiating the client, this scan can be run as follows:
 
