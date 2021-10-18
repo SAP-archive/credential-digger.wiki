@@ -1,5 +1,7 @@
 ## Update library
 
+First of all, update the credential-digger project with `git pull` (or `git up` in case you configured it). This step is not mandatory (unless you manually run the UI via `python ui/server.py`), but strongly suggested.
+
 If you use the python library, you can upgrade directly the `credentialdigger` package:
 ```
 pip install --upgrade credentialdigger
