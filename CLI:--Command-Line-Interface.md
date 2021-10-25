@@ -86,6 +86,10 @@ The scan command allows to scan a git repo directly via the command line. It can
   --debug               Flag used to decide whether to visualize the
                         progressbars during the scan (e.g., during the
                         insertion of the detections in the db)
+  --git_username GIT_USER
+                        Username to be used to authenticate to the git server.
+                        It is not required for GitHub (.com and Enterprise),
+                        but it is required for Bitbucket.
   --git_token GIT_TOKEN
                         Git personal access token to authenticate to the git
                         server
@@ -93,11 +97,6 @@ The scan command allows to scan a git repo directly via the command line. It can
                         instead of the web
   --force               Force a complete re-scan of the repository, in case it
                         has already been scanned previously
-  --generate_snippet_extractor
-                        Generate the extractor model to be used in the
-                        SnippetModel. The extractor is generated using the
-                        ExtractorGenerator. If `False`, use the pre-trained
-                        extractor model
   --similarity          Build and use the similarity model to compute
                         embeddings and allow for automatic update of similar
                         snippets
@@ -106,14 +105,14 @@ The scan command allows to scan a git repo directly via the command line. It can
 Sqlite:
 
 ```bash
-python -m credentialdigger scan https://github.com/user/repo --sqlite /path/to/mydata.db --models PathModel SnippetModel
+python -m credentialdigger scan https://github.com/user/repo --sqlite /path/to/mydata.db --models PathModel PasswordModel
 ```
 
 Postgres:
 
 ```bash
 export POSTGRES_USER=...  # either export variables or use --dotenv
-python -m credentialdigger scan https://github.com/user/repo [--dotenv /path/to/my/.env] --models PathModel SnippetModel
+python -m credentialdigger scan https://github.com/user/repo [--dotenv /path/to/my/.env] --models PathModel PasswordModel
 ```
 
 ### Extras
@@ -168,14 +167,14 @@ Scan the snapshot of a repository, i.e., scan the repository at a given commit i
 Sqlite:
 
 ```bash
-python -m credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name --sqlite /path/to/mydata.db --models PathModel SnippetModel
+python -m credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name --sqlite /path/to/mydata.db --models PathModel PasswordModel
 ```
 
 Postgres:
 
 ```bash
 export POSTGRES_USER=...  # either export variables or use --dotenv
-python -m credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name [--dotenv /path/to/my/.env] --models PathModel SnippetModel
+python -m credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name [--dotenv /path/to/my/.env] --models PathModel PasswordModel
 ```
 
 ## Scan a user
