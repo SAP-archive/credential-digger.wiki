@@ -27,8 +27,9 @@
                             models=MODELS,
                             force=FORCE,
                             local_repo=LOCAL_REPO,
-                            generate_snippet_extractor=GENERATOR,
                             similarity=SIMILARITY,
+                            git_username=GIT_USERNAME,
+                            git_token=GIT_TOKEN,
                             debug=DEBUG)
    ```
 
@@ -41,6 +42,8 @@
    - GENERATOR: True if we want to generate an adapted extractor for the snippet model. This only works if the `SnippetModel` is in MODELS, and if there are still discoveries to classify when the time for the `SnippetModel` comes
    - SIMILARITY: if True, build the embedding model, compute and store embeddings of all discoveries, and allow for automatic update of similar discoveries
    - DEBUG: True if we want visual feedbacks (progress bars) when the scan is in progress, False otherwise (the default choice)
+   - GIT_USERNAME: the git username to be used to authenticate (only enforced if also the `git_token` is set)
+   - GIT_TOKEN: git personal access token used to authenticate (needed for private repos or for some git server where authentication is mandatory)
 
 ## Output
    `new_discoveries` is a list of ids of discoveries that have automatically been inserted into the db as `new`. If we set MODELS, then the discoveries classified as false positives are automatically updated in the db (as `false_positive`) without user intervention, and do not appear in `new_discoveries`.
@@ -68,15 +71,16 @@ After instantiating the client, this scan can be run as follows:
                                      category=CATEGORY,
                                      models=MODELS,
                                      force=FORCE,
-                                     generate_snippet_extractor=GENERATOR,
                                      similarity=SIMILARITY,
+                                     git_username=GIT_USERNAME,
+                                     git_token=GIT_TOKEN,
                                      debug=DEBUG,
                                      max_depth=MAX_DEPTH,
                                      ignore_list=IGNORE_LIST)
 ```
 
 ## Arguments
-- CATEGORY, MODELS, GENERATOR, SIMILARITY, and DEBUG work same as in `scan` method.
+- CATEGORY, MODELS, SIMILARITY, GIT_USERNAME, GIT_TOKEN, and DEBUG work same as in `scan` method.
 - BRANCH_OR_COMMIT: the branch name or the commit id where the whole repository will be scanned.
 - MAX_DEPTH: The maximum depth to which traverse the subdirectories tree. A negative value will not affect the scan. The default value is `-1`.
 - IGNORE_LIST: A list of paths to ignore during the scan.
