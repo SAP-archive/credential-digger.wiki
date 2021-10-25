@@ -3,7 +3,7 @@ Obviously, you need to install the `credentialdigger` package first. You can ref
 
 All the commands support both sqlite and postgres databases. In order to use sqlite you will need to set the path of the db as argument (`--sqlite /path/to/data.db`), whereas for postgres you can either export all the credentials as environment variables or pass an `.env` file as argument (more on this later).
 
-- [Download models](#download-models)
+- [~Download models~](#download-models) (deprecated from v4.4.0)
 - [Add rules](#add-rules)
 - [Scan a repository](#scan-a-repository)
 - [Scan the snapshot of a repository](#scan-a-repository-snapshot)
@@ -21,6 +21,7 @@ Refer to [[Machine Learning Models|Machine Learning Models]] for the complete ex
 python -m credentialdigger download model_name
 ```
 
+> This feature has been deprecated in v4.4.0, when we implemented automatic download of models
 
 
 ## Add rules
