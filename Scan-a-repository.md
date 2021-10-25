@@ -96,15 +96,14 @@ After instantiating the client, this scan can be run as follows:
 new_repos_discoveries = c.scan_user(username=GITHUB_USERNAME,
                                     category=CATEGORY,
                                     models=MODELS,
-                                    generate_snippet_extractor=GENERATOR,
                                     similarity=SIMILARITY,
                                     debug=DEBUG,
                                     forks=FORKS)
 ```
 
 ## Arguments
-- CATEGORY, MODELS, GENERATOR, SIMILARITY, and DEBUG work same as in `scan` method.
-- USERNAME: the username as appearing on GitHub. All the repositories in this account will be considered for the scan
+- CATEGORY, MODELS, SIMILARITY, and DEBUG work same as in `scan` method.
+- USERNAME: the username as appearing on GitHub. All the repositories in this account will be considered for the scan. Please note that this parameter is different from `GIT_USERNAME` in the `scan`.
 - FORKS: True if we want to scan also forked repositories, False otherwise (the default choice)
 
 ## Output
