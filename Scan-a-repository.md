@@ -98,13 +98,16 @@ new_repos_discoveries = c.scan_user(username=GITHUB_USERNAME,
                                     models=MODELS,
                                     similarity=SIMILARITY,
                                     debug=DEBUG,
+                                    git_token=GIT_TOKEN,
+                                    api_endpoint=API_ENDPOINT,
                                     forks=FORKS)
 ```
 
 ## Arguments
-- CATEGORY, MODELS, SIMILARITY, and DEBUG work same as in `scan` method.
+- CATEGORY, MODELS, SIMILARITY, GIT_TOKEN, and DEBUG work same as in `scan` method.
 - USERNAME: the username as appearing on GitHub. All the repositories in this account will be considered for the scan. Please note that this parameter is different from `GIT_USERNAME` in the `scan`.
 - FORKS: True if we want to scan also forked repositories, False otherwise (the default choice)
+- API_ENDPOINT: it's the api endpoint for the git server. If not set, `github.com` api endpoint, i.e., `https://api.github.com`, is set.
 
 ## Output
 `new_repos_discoveries` is a dictionary, where keys are urls of the repositories scanned, and, for each repository, its value is a
