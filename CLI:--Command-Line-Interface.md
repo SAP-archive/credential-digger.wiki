@@ -14,14 +14,15 @@ All the commands support both sqlite and postgres databases. In order to use sql
 
 
 ## Download models
-Download and link a machine learning model.
-Refer to [[Machine Learning Models|Machine Learning Models]] for the complete explanation of how machine learning models work.
+
+> This feature has been deprecated in v4.4.0, when we implemented automatic download of models
+
+~Download and link a machine learning model.~
+~Refer to [[Machine Learning Models|Machine Learning Models]] for the complete explanation of how machine learning models work.~
 
 ```bash
 python -m credentialdigger download model_name
 ```
-
-> This feature has been deprecated in v4.4.0, when we implemented automatic download of models
 
 
 ## Add rules
