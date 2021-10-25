@@ -115,6 +115,14 @@ export POSTGRES_USER=...  # either export variables or use --dotenv
 python -m credentialdigger scan https://github.com/user/repo [--dotenv /path/to/my/.env] --models PathModel PasswordModel
 ```
 
+### Authenticated scan
+
+The user can authenticate to the git server in order to run a scan. This is not mandatory, but needed for some use cases (e.g., **scan private repositories**).
+
+There are two options that can be set to this aim: 
+- the `git_token` (i.e., a GitHub personal access token or a Bitbucket app password)
+- the `git_username` *used for authenticating the tool* (i.e., it can differ from the repo owner) is optional. If not set, `oauth2` is used (which is the one adopted by GitHub). Please note that a `git_username` has to be set to scan private bitbucket repos.
+
 ### Extras
 
 The scan command also returns an exit status that is equal to the number of discoveries it has made during the scan.
