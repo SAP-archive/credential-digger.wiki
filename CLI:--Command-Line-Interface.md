@@ -198,14 +198,14 @@ Scan all the public repositories of a user. The arguments are the same as in `sc
 Sqlite:
 
 ```bash
-python -m credentialdigger scan_user username --sqlite /path/to/mydata.db --models PathModel SnippetModel
+python -m credentialdigger scan_user username --sqlite /path/to/mydata.db --models PathModel PasswordModel
 ```
 
 Postgres:
 
 ```bash
 export POSTGRES_USER=...  # either export variables or use --dotenv
-python -m credentialdigger scan_user username [--dotenv /path/to/my/.env] --models PathModel SnippetModel
+python -m credentialdigger scan_user username [--dotenv /path/to/my/.env] --models PathModel PasswordModel
 ```
 
 
