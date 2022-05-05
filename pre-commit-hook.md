@@ -13,7 +13,8 @@ Please note that committing through VS Code or some other IDE can cause problems
 The `pre-commit` framework installs the hook in `$HOME/.cache/pre-commit/repo`. The cache is not automatically deleted but it can be done easily. To change the installation folder of the hooks set `PRE_COMMIT_HOME` (ref., [Managing CI caches](https://pre-commit.com/#managing-ci-caches)).
 
 The hook uses postgreSQL by default which needs to be already up and running. It is possible to use SQLite by specifying the db location e.g., `$HOME/.local/data.db` but please <u>do **not** use `~` or relative paths</u>.
-If the folder containing the hook database is in the repo that is scanned, the hook will change the db and so the repo; by definition the hook will fail if the repo is modified by the hook itself so use another location.
+
+If the folder containing the sqlite database for the hook is in the repo that is being scanned, the hook will modify the db and so the repo. By default, the hook fails if the repo is modified by the hook itself, so use another location.
 
 
 ## Requirements
