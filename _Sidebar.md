@@ -9,6 +9,7 @@
 - [CLI](https://github.com/SAP/credential-digger/wiki/CLI:--Command-Line-Interface)
 - Web UI through the [Docker installation](https://github.com/SAP/credential-digger#docker-container)
    - [Setup Login System for the UI](https://github.com/SAP/credential-digger/wiki/Setup-UI-Login-System)
+- [Pre-commit hook](https://github.com/SAP/credential-digger/wiki/pre-commit-hook)
 
 ### Features
 - [Scan an online repository](https://github.com/SAP/credential-digger/wiki/Scan-a-repository)
