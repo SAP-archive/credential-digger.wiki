@@ -1,24 +1,28 @@
-# Run Credential Digger before commit
+# Run Credential Digger before commits
 
-[Credential Digger](https://github.com/SAP/credential-digger) commit hook with [pre-commit](https://pre-commit.com/) framework.
-The hook will scan the staged files looking for possible leaks. If the commit does not contain discoveries, the hook will be successful and the files will be commited. In case the commit contains leaks, the hook will ask if the commit should be successful. It is possible to avoid interaction causing the hook to fail and abort the commit. Credential Digger hook can also be used in CLI.
+[Credential Digger](https://github.com/SAP/credential-digger) can be used as a pre-commit hook with the [pre-commit](https://pre-commit.com/) framework.
+The hook scans the staged files of a repository looking for possible leaks before they get committed. If the commit is clean (i.e., it does not contain discoveries), the hook will be successful and the files will be commited as expected. In case the commit contains leaks, the hook will ask the user a confirmation whether to ignore the alerts or block the commit. It is possible also to execute silently the commit verification avoiding any interaction, and causing the hook to fail and abort the commit in case of discoveries. Credential Digger hook can also be used in CLI.
 
 
 
 ## Usage
 
-It supports git, committing through VS Code or some other IDE can cause problems e.g., ` pre-commit not found ` <br>
+The hook if fully functioning when committing via terminal.
+Please note that committing through VS Code or some other IDE can cause problems, e.g., a ` pre-commit not found ` message. <br>
 
-` pre-commit ` framework installs the hook in ` /home/user/.cache/pre-commit/repo `. The cache is not automatically deleted but it can be done easily. To change the installation folder of the hooks set ` PRE_COMMIT_HOME ` (ref. [Managing CI caches](https://pre-commit.com/#managing-ci-caches)).
+The `pre-commit` framework installs the hook in `$HOME/.cache/pre-commit/repo`. The cache is not automatically deleted but it can be done easily. To change the installation folder of the hooks set `PRE_COMMIT_HOME` (ref., [Managing CI caches](https://pre-commit.com/#managing-ci-caches)).
 
-The location of SQLite db is now set in ` /home/USER/.local/data.db `. The location can be changed, do not use ` ~ ` or relative path. If the ` data.db ` folder is in the repo that is scanned the hook will change the db and so the repo; by definition the hook will fail if the repo is modified by the hook itself so use another location.
+The location of SQLite db is set in `$HOME/.local/data.db` by default. This path can be changed, but please <u>do **not** use `~` or relative paths</u>.
+If the folder containing the database `data.db` is in the repo that is scanned the hook will change the db and so the repo; by definition the hook will fail if the repo is modified by the hook itself so use another location.
 
-Install ` pre-commit ` with ` pip install pre-commit `
 
-To delete the pre-commit environment use ` pre-commit clean `. 
+### Requirements
 
-NOTE: The hook uses a db and a set of rules. If you use the hook for the first time (or change the database), either with the pre-commit framwork or by CLI, you have to set the rules you wish to use.
+Install `pre-commit` with ` pip install pre-commit `
 
+To delete the pre-commit environment use `pre-commit clean`. 
+
+> Please note the hook uses a db and a set of rules. If you use the hook for the first time (or change the database), be it either with the pre-commit framwork or by CLI, you have to set the rules you wish to use.
 
 
 ### First option: use the pre-commit framework
