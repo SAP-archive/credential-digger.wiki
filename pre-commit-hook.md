@@ -14,23 +14,25 @@ The `pre-commit` framework installs the hook in `$HOME/.cache/pre-commit/repo`. 
 
 The hook uses postgreSQL by default which needs to be already up and running. It is possible to use SQLite by specifying the db location e.g., `$HOME/.local/data.db` but please <u>do **not** use `~` or relative paths</u>.
 
-If the folder containing the sqlite database for the hook is in the repo that is being scanned, the hook will modify the db and so the repo. By default, the hook fails if the repo is modified by the hook itself, so use another location.
+> If the folder containing the sqlite database for the hook is in the repo that is being scanned, the hook will modify the db and so the repo. By definition, the hook fails if the repo is modified by the hook itself, so use another location.
 
 
 ## Requirements
 
-Install `pre-commit` with ` pip install pre-commit `
+Install `pre-commit` with `pip install pre-commit`
+
 
 ## Installation
 
-There are two ways to set up Credential Digger hook:
-* Use only the pre-commit framework
-* Clone Credential Digger repository
+There are two ways to set-up Credential Digger hook:
+* Via the pre-commit framework
+* Cloning Credential Digger repository
 
 
-### First set up option: Use the pre-commit framework
+### First set-up option: Via pre-commit framework
 
-Create ` .pre-commit-config.yaml `  in the root of your repository:
+Create `.pre-commit-config.yaml`  in the root of your repository:
+
 ```
 repos:
 -   repo: https://github.com/SAP/credential-digger
@@ -40,7 +42,7 @@ repos:
 ```
 
 
-### Second set up option: Clone Credential Digger repo
+### Second set-up option: Cloning Credential Digger repository
 
 It is possible to use the hook also cloning [Credential Digger](https://github.com/SAP/credential-digger)
 
@@ -48,22 +50,25 @@ It is possible to use the hook also cloning [Credential Digger](https://github.c
 
 Then, change the ` repo ` field of ` .pre-commit-config.yaml ` in ` repo: /path/to/repo/credentialdigger `
 
+
 ### Install the hook
 
-Independently of the set up option used. You have to install the hook.
+Independently of the set-up option used, the hook must be installed.
 
 Use ` pre-commit install ` to install the hook in ` repo/.git/hooks/pre-commit `
 
-During the first commit the hook will install Credential Digger and all its dependencies in the repo's environment (that will be re-used for the following commits).
-It is possible to install immediately the environment using ` pre-commit install --install-hooks `. The environment set up will require several minutes.
+At the first commit, the hook will install Credential Digger and all its dependencies in the same environment of the repository (that will be re-used for the following commits).
+It is possible to install immediately the environment using ` pre-commit install --install-hooks `. 
+The environment set up will require several minutes.
 
-To avoid the warning of rev mutable reference, use ` rev: *release* ` e.g., ` rev: v4.7.0 `
+To avoid the warning of _rev mutable reference_, use ` rev: *release* ` e.g., ` rev: v4.8.0 `
 
 > Please note the hook uses a db and a set of rules. If you use the hook for the first time (or change the database), be it either with the pre-commit framework or by CLI, you have to set the rules you wish to use.
 
+
 ## Hook arguments
 
-You can choose different parameter to configure the hook:
+It is possible to choose different parameters to configure the hook:
 *  ` --sqlite `: If specified, scan the repo using the sqlite client passing as argument the path of the db. Otherwise, use postgres (must be up and running)
 * ` --rules `: Specify the yaml file path containing the scan rules e.g., ` /path/to/rules.yaml `
 * ` --no_interaction `: Flag used to remove the interaction i.e., do not prompt if the commit should continue in case of discoveries. If specified, the hook will fail in case of discoveries.
@@ -79,7 +84,8 @@ repos:
 ``` 
 
 If you wish to use only the ` --rules ` or ` --sqlite` option, remove the other one but keep the ` hook ` argument in the first position.
-The hook, in case of discoveries will ask you to continue or to abort the commit. To remove this interaction modify the args field: ` args: [hook, ..., --no_interaction, ...] `
+The hook, in case of discoveries will ask whether to continue or to abort the commit.
+To remove this interaction, modify the args field: ` args: [hook, ..., --no_interaction, ...] `
 
 
 ## Uninstall
@@ -110,6 +116,7 @@ Then:
 If the hook is configured, then it will used every commit. It is possible to commit without using the hook (so skipping it) with one of these two commands:
 * ` git commit -m "commit msg" -n ` It will bypass pre-commit and commit-msg hooks
 * ` SKIP=credential-digger-hook git commit -m "commit msg" ` It will bypass only credential-digger-hook 
+
 
 ## Test the hook
 
