@@ -14,7 +14,6 @@ The `pre-commit` framework installs the hook in `$HOME/.cache/pre-commit/repo`. 
 
 The hook uses postgreSQL by default which needs to be already up and running. It is possible to use SQLite by specifying the db location e.g., `$HOME/.local/data.db` but please <u>do **not** use `~` or relative paths</u>.
 
-> If the folder containing the sqlite database for the hook is in the repo that is being scanned, the hook will modify the db and so the repo. By definition, the hook fails if the repo is modified by the hook itself, so use another location.
 
 
 ## Requirements
