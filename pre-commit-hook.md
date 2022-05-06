@@ -3,6 +3,22 @@
 [Credential Digger](https://github.com/SAP/credential-digger) can be used as a pre-commit hook with the [pre-commit](https://pre-commit.com/) framework.
 The hook scans the staged files of a repository looking for possible leaks before they get committed. If the commit is clean (i.e., it does not contain discoveries), the hook will be successful and the files will be commited as expected. In case the commit contains leaks, the hook will ask the user a confirmation whether to ignore the alerts or block the commit. It is possible also to execute silently the commit verification avoiding any interaction, and causing the hook to fail and abort the commit in case of discoveries. Credential Digger hook can also be used in CLI.
 
+## TL;DR
+
+* `pip install pre-commit` to install the pre-commit framework
+* create a `.pre-commit-config.yaml`  in the root of your repository as follows:
+```
+repos:
+-   repo: https://github.com/SAP/credential-digger
+    rev: main
+    hooks:
+    -   id: credential-digger-hook
+        args: [hook, --rules=/path/to/rules/my_hook_rules.yml, --sqlite=/path/to/db/my_hook_db.db]
+``` 
+You can copy the `rules.yml` [here](https://github.com/SAP/credential-digger/blob/main/ui/backend/rules.yml)
+* Use: `pre-commit install` to install the hook in the current repo
+* Use: `pre-commit run` to install the environment (first time only) and to test the hook (stage some files to actually run Credential Digger)
+
 
 
 ## Description
@@ -10,9 +26,9 @@ The hook scans the staged files of a repository looking for possible leaks befor
 The hook is fully functioning when committing via terminal.
 Please note that committing through VS Code or some other IDE can cause problems, e.g., a ` pre-commit not found ` message. <br>
 
-The `pre-commit` framework installs the hook in `$HOME/.cache/pre-commit/repo`. The cache is not automatically deleted but it can be done easily. To change the installation folder of the hooks set `PRE_COMMIT_HOME` (ref., [Managing CI caches](https://pre-commit.com/#managing-ci-caches)).
+The `pre-commit` framework installs the hook in `~/.cache/pre-commit/repo`. The cache is not automatically deleted but it can be done easily. To change the installation folder of the hooks set `PRE_COMMIT_HOME` (ref., [Managing CI caches](https://pre-commit.com/#managing-ci-caches)).
 
-The hook uses postgreSQL by default which needs to be already up and running. It is possible to use SQLite by specifying the db location e.g., `$HOME/.local/data.db` but please <u>do **not** use `~` or relative paths</u>.
+The hook uses postgreSQL by default which needs to be already up and running. It is possible to use SQLite by specifying the db location e.g., `~/.local/data.db` but please <u>do **not** use relative paths</u>.
 
 
 
@@ -185,5 +201,5 @@ $ cd /path/to/repo
 
 $ git add somefile
 
-$ credentialdigger hook --rules=$HOME/.local/rules.yaml --sqlite=$HOME/.local/new_data.db  # First time usage of db, specify the rules
+$ credentialdigger hook --rules=~/.local/rules.yaml --sqlite=~/.local/new_data.db  # First time usage of db, specify the rules
 ```
