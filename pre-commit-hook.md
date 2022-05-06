@@ -174,8 +174,9 @@ Supported options:
 ```
 
 The hook will scan the staged files in the current repository.
-An example:
-```
+For example:
+
+```bash
 $ pip install credentialdigger
 
 $ cd /path/to/repo
