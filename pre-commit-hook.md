@@ -30,7 +30,7 @@ There are two ways to set-up Credential Digger hook:
 
 ### First set-up option: Via pre-commit framework
 
-Create `.pre-commit-config.yaml`  in the root of your repository:
+Copy the file `.pre-commit-config.yaml`  in the root of your repository:
 
 ```
 repos:
