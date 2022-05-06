@@ -124,16 +124,18 @@ Credential Digger hook can be tested in 3 ways:
 * Using a real environment
 * Using CLI
 
-Whether test you choose, if ` --no_interaction ` is not specified, you will be asked to confirm or not the commit (in case of leaks). This is the expected behavior, there is no commit in place.
+Whatever test you choose, if ` --no_interaction ` is not specified, you will be asked to confirm or not the commit (in case of leaks). This is the expected behavior, there is no commit in place.
+
 
 ### Test: temp environment
 
 A temp environment is created on uncommitted changes and Credential Digger hook is installed and run.
-To use this configuration go inside the repo containing the `.pre-commit-config.yaml`
+To use this configuration, set-up the file `.pre-commit-config.yaml` as explained before, and run:
 
-Use: ` pre-commit try-repo /path/to/crendentialdigger_repo `
+` pre-commit try-repo /path/to/crendentialdigger_repo `
 
-> Note that each time you use this test a new environment is created and so the hook needs to be installed, therefore it will take several minutes
+> Note that every time you execute this test a new environment is created, and therefore the hook needs to be installed from scratch. So, it will take several minutes.
+
 
 ### Test: real environment
 
