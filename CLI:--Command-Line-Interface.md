@@ -11,6 +11,7 @@ All the commands support both sqlite and postgres databases. In order to use sql
 - [Scan wiki page](#scan-wiki-page)
 - [Scan local files and directories](#scan-local-files-and-directories)
 
+> If you use a version of `credentialdigger` <4.7, please prepend `python -m ` to the CLIs. 
 
 
 ## Download models [deprecated]
