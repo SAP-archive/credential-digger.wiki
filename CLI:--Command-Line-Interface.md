@@ -13,7 +13,7 @@ All the commands support both sqlite and postgres databases. In order to use sql
 
 
 
-## Download models
+## Download models [deprecated]
 
 > This feature has been deprecated in v4.4.0, when we implemented automatic download of models
 
@@ -44,7 +44,7 @@ Sqlite:
 
 ```bash
 # Add the rules to the database using sqlite
-python -m credentialdigger add_rules /path/to/rules.yml --sqlite /path/to/mydata.db
+credentialdigger add_rules /path/to/rules.yml --sqlite /path/to/mydata.db
 ```
 
 Postgres:
@@ -53,12 +53,12 @@ Postgres:
 # Add the rules to the database using postgres
 export POSTGRES_USER=...
 export ...
-python -m credentialdigger add_rules /path/to/rules.yml
+credentialdigger add_rules /path/to/rules.yml
 
 or
 
 # Add the rules to the database using postgres and an environment file
-python -m credentialdigger add_rules /path/to/rules.yml --dotenv /path/to/.env
+credentialdigger add_rules /path/to/rules.yml --dotenv /path/to/.env
 ```
 
 > **TIP:** if your env file is in the current directory and it's named `.env`, you don't need to specify the `--dotenv` parameter.
@@ -105,14 +105,14 @@ The scan command allows to scan a git repo directly via the command line. It can
 Sqlite:
 
 ```bash
-python -m credentialdigger scan https://github.com/user/repo --sqlite /path/to/mydata.db --models PathModel PasswordModel
+credentialdigger scan https://github.com/user/repo --sqlite /path/to/mydata.db --models PathModel PasswordModel
 ```
 
 Postgres:
 
 ```bash
 export POSTGRES_USER=...  # either export variables or use --dotenv
-python -m credentialdigger scan https://github.com/user/repo [--dotenv /path/to/my/.env] --models PathModel PasswordModel
+credentialdigger scan https://github.com/user/repo [--dotenv /path/to/my/.env] --models PathModel PasswordModel
 ```
 
 ### Authenticated scan
@@ -131,7 +131,7 @@ Here are two samples on how we can make use of the exit status.
 #### Bash script
 
 ```bash
-python -m credentialdigger scan https://github.com/user/repo
+credentialdigger scan https://github.com/user/repo
 # $? = exit status
 if [ $? -gt 0 ]; then
     echo "This repo contains leaks"
@@ -175,14 +175,14 @@ Scan the snapshot of a repository, i.e., scan the repository at a given commit i
 Sqlite:
 
 ```bash
-python -m credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name --sqlite /path/to/mydata.db --models PathModel PasswordModel
+credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name --sqlite /path/to/mydata.db --models PathModel PasswordModel
 ```
 
 Postgres:
 
 ```bash
 export POSTGRES_USER=...  # either export variables or use --dotenv
-python -m credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name [--dotenv /path/to/my/.env] --models PathModel PasswordModel
+credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name [--dotenv /path/to/my/.env] --models PathModel PasswordModel
 ```
 
 ## Scan a user
@@ -198,14 +198,14 @@ Scan all the public repositories of a user. The arguments are the same as in `sc
 Sqlite:
 
 ```bash
-python -m credentialdigger scan_user username --sqlite /path/to/mydata.db --models PathModel PasswordModel
+credentialdigger scan_user username --sqlite /path/to/mydata.db --models PathModel PasswordModel
 ```
 
 Postgres:
 
 ```bash
 export POSTGRES_USER=...  # either export variables or use --dotenv
-python -m credentialdigger scan_user username [--dotenv /path/to/my/.env] --models PathModel PasswordModel
+credentialdigger scan_user username [--dotenv /path/to/my/.env] --models PathModel PasswordModel
 ```
 
 
@@ -217,14 +217,14 @@ Scan the wiki page of a project. All the arguments are the same as in `scan`.
 Sqlite:
 
 ```bash
-python -m credentialdigger scan_wiki https://github.com/user/repo --sqlite /path/to/mydata.db
+credentialdigger scan_wiki https://github.com/user/repo --sqlite /path/to/mydata.db
 ```
 
 Postgres:
 
 ```bash
 export POSTGRES_USER=...  # either export variables or use --dotenv
-python -m credentialdigger scan_wiki https://github.com/user/repo [--dotenv /path/to/my/.env]
+credentialdigger scan_wiki https://github.com/user/repo [--dotenv /path/to/my/.env]
 ```
 
 ## Scan local files and directories
@@ -234,13 +234,13 @@ The 'scan_path' module can be used to scan a local directory or file on the fly 
 ### Basic scan
 
 ```bash
-python -m credentialdigger scan_path path/to/scan
+credentialdigger scan_path path/to/scan
 ```
 
 ### Scan with --max_depth argument enabled
 
 ```bash
-python -m credentialdigger scan_path path/to/scan --max_depth 10
+credentialdigger scan_path path/to/scan --max_depth 10
 ```
 
 A scan can be made with the **--max_depth** argument enabled. Maximum depth describes the maximum number of subdirectories to be scanned. If it is set to -1 or not specified, all subdirectories will be scanned.
