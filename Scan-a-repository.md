@@ -61,7 +61,7 @@
 
 # Scan the snapshot of a repository
 
-Credentialdigger also provides a method to scan the whole repository at a given point in time, i.e., either at a specific commit id or at the last commit of a specific branch. A subsequent scan_snapshot on the same repository (but at a different commit id, obviously), will only take into consideration the diff between the new snapshot and the previously scanned once (unless the `force` parameter is set to `True`). Moreover, when scanning a snapshot, the timestamp for the `last_scan` of the repo is set to the timestamp of the commit id of the chosen snapshot instead of the date of the scan. This way, users can have a (more useful) indication on the coverage of a repo.
+Credential Digger also provides a method to scan the whole repository at a given point in time, i.e., either at a specific commit id or at the last commit of a specific branch. A subsequent scan_snapshot on the same repository (but at a different commit id, obviously), will only take into consideration the diff between the new snapshot and the previously scanned once (unless the `force` parameter is set to `True`). Moreover, when scanning a snapshot, the timestamp for the `last_scan` of the repo is set to the timestamp of the commit id of the chosen snapshot instead of the date of the scan. This way, users can have a (more useful) indication on the coverage of a repo.
 
 After instantiating the client, this scan can be run as follows:
 
@@ -86,9 +86,33 @@ After instantiating the client, this scan can be run as follows:
 - IGNORE_LIST: A list of paths to ignore during the scan.
 
 
+# Scan a pull request
+
+Credential Digger also provides a method to scan a pull request, i.e., all the new lines of code introduced in the commits part of a pull request. The scan of a pull request requires the repo has never been scanned before (not to clash with the definition of "diff" of `scan` and `scan_snapshot`).
+
+After instantiating the client, this scan mode can be run as follows:
+
+```python
+   new_discoveries = c.scan_pull_request(repo_url=REPO_URL,
+                                         pr_number=PR_NUMBER,
+                                         api_endpoint=API_ENDPOINT,
+                                         category=CATEGORY,
+                                         models=MODELS,
+                                         force=FORCE,
+                                         similarity=SIMILARITY,
+                                         git_token=GIT_TOKEN,
+                                         debug=DEBUG)
+```
+
+## Arguments
+- CATEGORY, MODELS, SIMILARITY, GIT_TOKEN, and DEBUG work same as in `scan` method.
+- PR_NUMBER: the id of the pull request that will be scanned.
+- API_ENDPOINT: The github endpoint the PR has been opened on. The default value is `https://api.github.com` i.e., the public `github.com` platform.
+
+
 # Scan user's repositories
 
-Credentialdigger also provides a method to scan all the repositories belonging to a user.
+Credential Digger also provides a method to scan all the repositories belonging to a user.
 
 After instantiating the client, this scan can be run as follows:
 
