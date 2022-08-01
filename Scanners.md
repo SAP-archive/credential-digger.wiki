@@ -22,3 +22,7 @@ It opens each file in the directory and all subdirectories, scanning each file f
 ## GitFileScanner
 
 TODO
+
+## GitPRScanner
+
+TODO
