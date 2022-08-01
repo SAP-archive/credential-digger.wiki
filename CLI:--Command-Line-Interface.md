@@ -7,7 +7,8 @@ All the commands support both sqlite and postgres databases. In order to use sql
 - [Add rules](#add-rules)
 - [Scan a repository](#scan-a-repository)
 - [Scan the snapshot of a repository](#scan-a-repository-snapshot)
-- [Scan a user](#scan-a-user)
+- [Scan a pull request](#scan-a-pull-request)
+- [Scan all the repositories of a user](#scan-a-user)
 - [Scan wiki page](#scan-wiki-page)
 - [Scan local files and directories](#scan-local-files-and-directories)
 
@@ -185,6 +186,28 @@ Postgres:
 export POSTGRES_USER=...  # either export variables or use --dotenv
 credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch_name [--dotenv /path/to/my/.env] --models PathModel PasswordModel
 ```
+
+## Scan a pull request
+
+Scan a pull request open (or closed) in a repository, i.e., scan all the new lines introduced in the commits referenced in a pull request. The arguments are the same as in `scan` (with the exception of `git_username`, 'similarity', and `local` that are not supported), plus the following:
+
+```bash
+  --pr              <Required> The id of the pull request (its number)
+```
+
+Sqlite:
+
+```bash
+credentialdigger scan_pr https://github.com/user/repo --pr PR_NUMBER --sqlite /path/to/mydata.db --models PathModel PasswordModel
+```
+
+Postgres:
+
+```bash
+export POSTGRES_USER=...  # either export variables or use --dotenv
+credentialdigger scan_pr https://github.com/user/repo --pr PR_NUMBER [--dotenv /path/to/my/.env] --models PathModel PasswordModel
+```
+
 
 ## Scan a user
 
