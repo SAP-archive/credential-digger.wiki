@@ -189,10 +189,12 @@ credentialdigger scan_snapshot https://github.com/user/repo --snapshot my_branch
 
 ## Scan a pull request
 
-Scan a pull request open (or closed) in a repository, i.e., scan all the new lines introduced in the commits referenced in a pull request. The arguments are the same as in `scan` (with the exception of `git_username`, 'similarity', and `local` that are not supported), plus the following:
+Scan a pull request open (or closed) in a repository, i.e., scan all the new lines introduced in the commits referenced in a pull request. The arguments are the same as in `scan` (with the exception of `git_username` and `local` that are not supported), plus the following:
 
 ```bash
   --pr              <Required> The id of the pull request (its number)
+  --api_endpoint API_ENDPOINT
+                    <Optional> API endpoint of the git server
 ```
 
 Sqlite:
