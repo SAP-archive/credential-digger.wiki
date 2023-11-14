@@ -30,6 +30,12 @@ Testing the package requires the installation of the libraries in `tests/tests-r
 pip install -r tests/tests-requirements.txt
 ```
 
+Some tests require authentication to github.com, so export a GitHub personal access token as an environment variable called `GIT_TOKEN` before running them.
+
+```bash
+export GIT_TOKEN=ghp_xxxxxxxxxxxxx
+```
+
 ## Types of tests
 ### Unit tests
 
