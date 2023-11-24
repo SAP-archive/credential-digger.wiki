@@ -11,6 +11,7 @@ All the commands support both sqlite and postgres databases. In order to use sql
 - [Scan all the repositories of a user](#scan-a-user)
 - [Scan wiki page](#scan-wiki-page)
 - [Scan local files and directories](#scan-local-files-and-directories)
+- [Get discoveries](#get-discoveries)
 
 > If you use a version of `credentialdigger` <4.7, please prepend `python -m ` to the CLIs. 
 
@@ -270,3 +271,38 @@ credentialdigger scan_path path/to/scan --max_depth 10
 ```
 
 A scan can be made with the **--max_depth** argument enabled. Maximum depth describes the maximum number of subdirectories to be scanned. If it is set to -1 or not specified, all subdirectories will be scanned.
+
+
+## Get discoveries
+
+Get discoveries after a repository has been scanned.
+
+```bash
+    repo_url            <Required> The url of the repo we want to retrieve the discoveries
+                        from. Please make sure it has been scanned beforehand.
+    --dotenv DOTENV     The path to the .env file which will be used in all
+                        commands. If not specified, the one in the current
+                        directory will be used (if present)
+    --sqlite SQLITE     If specified, get the discoveries using the sqlite
+                        client, passing as argument the path of the db.
+                        Otherwise, use postgres (must be up and running)
+    --filename FILENAME Show only the discoveries contained in this file
+    --state STATE       The state to filter discoveries on. Possible options:
+                        [new, false_positive, addressing, not_relevant, fixed]'
+    --with_rules        If specified, add the rule details to the discoveries
+    --save SAVE         If specified, export the discoveries to the path passed
+                        as an argument instead of showing them on the terminal
+```
+
+Sqlite:
+
+```bash
+credentialdigger get_discoveries https://github.com/user/repo --sqlite /path/to/mydata.db --save /path/to/report.csv --state new
+```
+
+Postgres:
+
+```bash
+export POSTGRES_USER=...  # either export variables or use --dotenv
+credentialdigger get_discoveries https://github.com/user/repo [--dotenv /path/to/my/.env] --save /path/to/report.csv --state new
+```
