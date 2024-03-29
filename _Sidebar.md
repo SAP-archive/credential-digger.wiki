@@ -3,6 +3,7 @@
 - [Preparation for the scanner's rules](https://github.com/SAP/credential-digger/wiki/Rules)
 - [Deploy over HTTPS (Optional)](https://github.com/SAP/credential-digger/wiki/HTTPS-Support)
 - [How to update the project](https://github.com/SAP/credential-digger/wiki/How-to-update-Credential-Digger)
+- [How to install on MacOS ARM](https://github.com/SAP/credential-digger/wiki/MacOS-ARM-Installation)
 
 ### User interfaces
 - [Python library](https://github.com/SAP/credential-digger#python-library-usage)
